@@ -667,6 +667,109 @@
     }
     tr:nth-child(even) td { background: var(--bg-page); }
 
+
+    /* ================= REPORT DETAIL POPUP MODAL ================= */
+    .report-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 1400;
+      display: none;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .report-modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .report-modal-dialog {
+      width: 960px;
+      max-width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+      margin: 24px auto;
+      overflow: hidden;
+    }
+    .report-modal-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--slate-200);
+      background: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .report-modal-body {
+      padding: 24px;
+    }
+    .report-modal-svg {
+      background: var(--bg-page);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0 20px;
+    }
+    .report-modal-svg svg {
+      width: 100%;
+      min-height: 240px;
+      max-height: 440px;
+      height: auto;
+      display: block;
+    }
+    .report-modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .report-meta-box {
+      background: var(--bg-page);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .report-meta-label {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-bottom: 2px;
+    }
+    .report-meta-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .news-card-clickable {
+      cursor: pointer;
+    }
+    .see-more-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .see-more-link:hover {
+      text-decoration: underline;
+    }
+    .news-body-preview {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     /* ================= DRAWER & MODAL ================= */
     .drawer-backdrop {
       position: fixed;
@@ -1015,6 +1118,21 @@
     <div>Tự động đồng bộ từ Google Sheets (<code>fintech_news</code>) • Triển khai tĩnh trên GitHub Pages</div>
   </footer>
 
+
+  <!-- ================= REPORT DETAIL POPUP MODAL ================= -->
+  <div class="report-modal-backdrop" id="reportDetailBackdrop" onclick="handleReportBackdropClick(event)">
+    <div class="report-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reportDetailTitle">
+      <div class="report-modal-head">
+        <div>
+          <div id="reportDetailTags" class="news-tags" style="margin-bottom:6px;"></div>
+          <h2 id="reportDetailTitle" style="margin:0;font-size:20px;line-height:1.35;color:var(--slate-900);"></h2>
+        </div>
+        <button class="btn" onclick="closeReportDetailModal()" aria-label="Đóng popup">✕ Đóng</button>
+      </div>
+      <div class="report-modal-body" id="reportDetailContent"></div>
+    </div>
+  </div>
+
   <!-- ================= REVIEWER COMMENT DRAWER ================= -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <aside class="drawer" id="commentDrawer">
@@ -1327,6 +1445,8 @@
       });
 
       if (!svgEl.getAttribute("viewBox")) svgEl.setAttribute("viewBox", "0 0 320 110");
+      svgEl.removeAttribute("width");
+      svgEl.removeAttribute("height");
       svgEl.style.width = "100%";
       svgEl.style.height = "auto";
       svgEl.style.display = "block";
@@ -1481,10 +1601,11 @@
               <strong style="color:var(--slate-700);">${escapeHtml(item.published_date)}</strong>
             </div>
 
-            <div class="news-grid" style="${svgHtml ? "" : "grid-template-columns:1fr;"}">
+            <div class="news-grid news-card-clickable" onclick="openReportDetailModal('${escapeHtml(item.id)}')" title="Nhấn để mở chi tiết báo cáo và phóng to hình minh họa" style="${svgHtml ? "" : "grid-template-columns:1fr;"}">
               <div>
                 <h3 class="news-title">${escapeHtml(item.title)}</h3>
-                <p class="news-body">${escapeHtml(item.body)}</p>
+                <p class="news-body news-body-preview">${escapeHtml(item.body)}</p>
+                <button type="button" class="see-more-link" onclick="event.stopPropagation(); openReportDetailModal('${escapeHtml(item.id)}')">Xem thêm...</button>
               </div>
               ${svgHtml ? `<div class="news-svg-box">${svgHtml}</div>` : ""}
             </div>
@@ -1495,9 +1616,12 @@
                   ? `Nguồn: <a class="source-anchor" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">${escapeHtml(item.source_name || item.source_url)} ↗</a>`
                   : `Nguồn: ${escapeHtml(item.source_name || "Tổng hợp nội bộ")}`}
               </div>
-              <button class="btn" onclick="toggleCommentBox('${escapeHtml(item.id)}')">
-                💬 Comment ${totalCommentsCount > 0 ? `(${totalCommentsCount})` : ""}
-              </button>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn" onclick="openReportDetailModal('${escapeHtml(item.id)}')">🔍 Xem chi tiết</button>
+                <button type="button" class="btn" onclick="toggleCommentBox('${escapeHtml(item.id)}')">
+                  💬 Comment ${totalCommentsCount > 0 ? `(${totalCommentsCount})` : ""}
+                </button>
+              </div>
             </div>
 
             <!-- FACEBOOK-STYLE INLINE COMMENTS (MAX 3 BY DEFAULT) -->
@@ -1779,6 +1903,94 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+
+    // =========================================================================
+    // 8. REPORT DETAIL POPUP MODAL (LARGE CONTENT + LARGE ILLUSTRATION)
+    // =========================================================================
+    function openReportDetailModal(newsId) {
+      const item = NEWS_ITEMS.find(n => String(n.id) === String(newsId)) || FALLBACK_NEWS.find(n => String(n.id) === String(newsId));
+      if (!item) return;
+
+      const isAlert = String(item.priority || "").toLowerCase() === "alert";
+      const svgHtml = sanitizeSvg(item.svg_code);
+      const comments = COMMENTS_STORE[item.id] || [];
+      const totalCommentsCount = comments.reduce((acc, c) => acc + 1 + (c.replies ? c.replies.length : 0), 0);
+
+      document.getElementById("reportDetailTags").innerHTML = `
+        <span class="tag ${isAlert ? "tag-alert" : ""}">${escapeHtml(item.category || "Tin tức")}</span>
+        ${item.region_market ? `<span class="tag">${escapeHtml(item.region_market)}</span>` : ""}
+        ${item.priority ? `<span class="tag">Mức độ: ${escapeHtml(item.priority)}</span>` : ""}
+        <span style="font-family:monospace;font-size:11.5px;color:var(--slate-400);">${escapeHtml(item.id)}</span>
+      `;
+      document.getElementById("reportDetailTitle").textContent = item.title || "";
+
+      document.getElementById("reportDetailContent").innerHTML = `
+        <div class="report-modal-meta-grid">
+          <div class="report-meta-box">
+            <div class="report-meta-label">Ngày đăng</div>
+            <div class="report-meta-value">${escapeHtml(item.published_date || "—")}</div>
+          </div>
+          <div class="report-meta-box">
+            <div class="report-meta-label">Thị trường / Khu vực</div>
+            <div class="report-meta-value">${escapeHtml(item.region_market || "Toàn cầu")}</div>
+          </div>
+          <div class="report-meta-box">
+            <div class="report-meta-label">Nguồn tham khảo</div>
+            <div class="report-meta-value">
+              ${item.source_url
+                ? `<a href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">${escapeHtml(item.source_name || "Mở nguồn")} ↗</a>`
+                : escapeHtml(item.source_name || "Tổng hợp")}
+            </div>
+          </div>
+        </div>
+
+        ${item.highlight_summary ? `
+          <div style="background:var(--red-soft);border:1px solid var(--red-border);border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;margin-bottom:16px;">
+            <div style="font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:4px;">Tóm tắt điểm nhấn (Executive Summary)</div>
+            <div style="font-size:14px;color:var(--slate-900);font-weight:500;">${escapeHtml(item.highlight_summary)}</div>
+          </div>
+        ` : ""}
+
+        ${svgHtml ? `
+          <div class="report-modal-svg">
+            <div style="font-size:12px;font-weight:700;color:var(--slate-600);margin-bottom:8px;">Hình minh họa phóng to</div>
+            ${svgHtml}
+          </div>
+        ` : ""}
+
+        <div style="font-size:15px;line-height:1.7;color:var(--slate-800);white-space:pre-line;">
+          ${escapeHtml(item.body || "")}
+        </div>
+
+        <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--slate-200);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn" onclick="closeReportDetailModal(); toggleCommentBox('${escapeHtml(item.id)}');">
+            💬 Thảo luận &amp; Comment ${totalCommentsCount > 0 ? `(${totalCommentsCount})` : ""}
+          </button>
+          <button type="button" class="btn btn-dark" onclick="closeReportDetailModal()">Đóng cửa sổ chi tiết</button>
+        </div>
+      `;
+
+      document.getElementById("reportDetailBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReportDetailModal() {
+      document.getElementById("reportDetailBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleReportBackdropClick(e) {
+      if (e.target && e.target.id === "reportDetailBackdrop") {
+        closeReportDetailModal();
+      }
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeReportDetailModal();
+      }
+    });
 
     // Boot
     initDefaultDates();
