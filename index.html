@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINTECH HUB • Ngân hàng Tri thức & Dữ liệu Fintech</title>
+  <style>
+    :root {
+      --red: rgb(238, 0, 51);
+      --red-soft: rgba(238, 0, 51, 0.08);
+      --red-border: rgba(238, 0, 51, 0.25);
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --slate-950: #020617;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--slate-900);
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px var(--red-soft);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+    .brand-name span {
+      color: var(--red);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      border-left: 1px solid var(--slate-200);
+      padding-left: 10px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      border: 1px solid var(--slate-200);
+      background: var(--bg-page);
+      border-radius: 8px;
+      padding: 6px 12px 6px 30px;
+      font-size: 13px;
+      width: 220px;
+      color: var(--slate-900);
+      outline: none;
+      transition: border-color 0.2s, width 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--slate-400);
+      background: #FFF;
+      width: 260px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 9px;
+      width: 14px;
+      height: 14px;
+      color: var(--slate-400);
+    }
+
+    .btn {
+      border: 1px solid var(--slate-200);
+      background: #FFF;
+      color: var(--slate-700);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--slate-400);
+      color: var(--slate-900);
+    }
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFF;
+    }
+    .btn-red:hover {
+      background: rgb(210, 0, 45);
+      border-color: rgb(210, 0, 45);
+      color: #FFF;
+    }
+    .btn-dark {
+      background: var(--slate-900);
+      border-color: var(--slate-900);
+      color: #FFF;
+    }
+    .btn-dark:hover {
+      background: var(--slate-800);
+      color: #FFF;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+      cursor: pointer;
+    }
+    .sync-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .sync-indicator.loading { background: #F59E0B; }
+    .sync-indicator.fallback { background: var(--slate-400); }
+
+    /* ================= TABS NAVIGATION ================= */
+    .tabs-bar {
+      background: #FFF;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .tabs-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      color: var(--slate-900);
+    }
+    .tab-btn.active {
+      color: var(--slate-900);
+      border-bottom-color: var(--red);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1240px;
+      margin: 22px auto 48px;
+      padding: 0 20px;
+    }
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
+
+    /* ================= NEWS CONTROLS & EXECUTIVE HIGHLIGHT ================= */
+    .filter-card {
+      background: #FFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      border: 1px solid var(--slate-200);
+      background: var(--bg-page);
+      color: var(--slate-700);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--slate-900);
+      border-color: var(--slate-900);
+      color: #FFF;
+    }
+    .date-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--slate-600);
+    }
+    .date-inputs input, .date-inputs select {
+      border: 1px solid var(--slate-200);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      color: var(--slate-900);
+      background: #FFF;
+    }
+
+    .highlight-box {
+      background: #FFF;
+      border: 1px solid var(--slate-200);
+      border-left: 3.5px solid var(--red);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .highlight-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .highlight-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .highlight-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .highlight-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-chip {
+      font-size: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--slate-200);
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: var(--slate-700);
+    }
+    .highlight-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 780px) {
+      .highlight-list { grid-template-columns: 1fr; }
+    }
+    .highlight-item {
+      background: var(--bg-page);
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      transition: border-color 0.15s;
+    }
+    .highlight-item:hover {
+      border-color: var(--slate-400);
+    }
+    .highlight-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+    .highlight-item a {
+      color: var(--slate-900);
+      font-weight: 700;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .highlight-item a:hover {
+      color: var(--red);
+    }
+    .highlight-item p {
+      margin: 0;
+      color: var(--slate-600);
+      font-size: 12.5px;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 12.5px;
+      color: var(--slate-600);
+    }
+    .page-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      border: 1px solid var(--slate-200);
+      background: #FFF;
+      color: var(--slate-700);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page-btn.active {
+      background: var(--slate-900);
+      border-color: var(--slate-900);
+      color: #FFF;
+    }
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ================= VERTICAL TIMELINE ================= */
+    .timeline-wrap {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--slate-200);
+      margin-left: 8px;
+    }
+    .news-card {
+      position: relative;
+      background: #FFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+    .news-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .news-card::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--slate-900);
+      border: 2.5px solid #FFF;
+      box-shadow: 0 0 0 1.5px var(--slate-300);
+    }
+    .news-card.is-alert::before {
+      background: var(--red);
+      box-shadow: 0 0 0 2px var(--red-border);
+    }
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+    .news-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 11.5px;
+      background: var(--slate-100);
+      color: var(--slate-800);
+    }
+    .tag-alert {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
+    .news-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.38;
+    }
+    .news-body {
+      margin: 0 0 12px;
+      color: var(--slate-700);
+      font-size: 14px;
+    }
+    .news-svg-box {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-page);
+    }
+    .news-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+    .source-anchor {
+      color: var(--slate-700);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source-anchor:hover {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    /* ================= FACEBOOK-STYLE INLINE COMMENTS ================= */
+    .fb-comments {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+      display: none;
+    }
+    .fb-comments.open { display: block; }
+    .fb-comment-item {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .fb-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--slate-800);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fb-avatar.red { background: var(--red); }
+    .fb-bubble-wrap { flex: 1; min-width: 0; }
+    .fb-bubble {
+      display: inline-block;
+      background: var(--slate-100);
+      border-radius: 14px;
+      padding: 8px 12px;
+      max-width: 100%;
+    }
+    .fb-author {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--slate-900);
+      margin-bottom: 2px;
+    }
+    .fb-text {
+      font-size: 13.5px;
+      color: var(--slate-800);
+      word-wrap: break-word;
+    }
+    .fb-actions {
+      display: flex;
+      gap: 12px;
+      padding-left: 10px;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+    .fb-act-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+    .fb-act-btn:hover { text-decoration: underline; }
+    .fb-act-btn.liked { color: var(--red); }
+    .fb-replies {
+      margin-top: 8px;
+      padding-left: 14px;
+      border-left: 2px solid var(--slate-200);
+    }
+    .fb-more-btn {
+      background: none;
+      border: none;
+      padding: 4px 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .fb-more-btn:hover { color: var(--red); }
+    .fb-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .fb-input-row input {
+      flex: 1;
+      border: 1px solid var(--slate-200);
+      background: var(--bg-page);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    .fb-input-row input:focus {
+      background: #FFF;
+      border-color: var(--slate-400);
+    }
+
+    /* ================= GENERIC SECTION CARDS & TABLES ================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .panel-card {
+      background: #FFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .panel-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--slate-900);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: left;
+      background: var(--slate-900);
+      color: #FFF;
+      padding: 9px 12px;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-700);
+    }
+    tr:nth-child(even) td { background: var(--bg-page); }
+
+    /* ================= DRAWER & MODAL ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 1100;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 390px;
+      max-width: 94vw;
+      height: 100vh;
+      background: #FFF;
+      border-left: 1px solid var(--slate-200);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+    }
+    .drawer-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 540px;
+      max-width: 94vw;
+      background: #FFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      z-index: 1300;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      display: none;
+    }
+    .modal-box.open { display: block; }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto 36px;
+      padding: 18px 20px 0;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" onclick="switchTab('news')">
+        <span class="brand-dot"></span>
+        <span class="brand-name"><span>FINTECH</span> HUB</span>
+        <span class="brand-sub">Ngân hàng Tri thức &amp; Dữ liệu Fintech</span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="globalSearch" placeholder="Tìm tin tức, tỷ giá, chính sách..." oninput="handleGlobalSearch()" />
+        </div>
+
+        <button class="sync-pill" onclick="openSheetConfigModal()" title="Cấu hình &amp; đồng bộ Google Sheet fintech_news">
+          <span class="sync-indicator loading" id="syncDot"></span>
+          <span id="syncLabel">Đang đồng bộ Sheet...</span>
+        </button>
+
+        <button class="btn" onclick="openDrawer()">
+          <span>Ghi chú &amp; Comment</span>
+          <span id="drawerCount" style="background:var(--slate-100);padding:1px 7px;border-radius:999px;font-size:11.5px;">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabs-bar">
+      <div class="tabs-inner">
+        <button class="tab-btn active" data-tab="news" onclick="switchTab('news')">1. Tin tức Fintech</button>
+        <button class="tab-btn" data-tab="fx" onclick="switchTab('fx')">2. Tỷ giá &amp; Kiều hối</button>
+        <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">3. Chính sách Ví điện tử</button>
+        <button class="tab-btn" data-tab="bizmodel" onclick="switchTab('bizmodel')">4. Mô hình Kinh doanh</button>
+        <button class="tab-btn" data-tab="org" onclick="switchTab('org')">5. Mô hình Tổ chức</button>
+        <button class="tab-btn" data-tab="about" onclick="switchTab('about')">6. Giới thiệu</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container">
+
+    <!-- MODULE 1: TIN TỨC FINTECH (GOOGLE SHEET SYNC + TIMELINE + FB COMMENTS) -->
+    <section id="panel-news" class="module-panel active">
+      <div class="filter-card">
+        <div class="filter-row">
+          <div class="preset-group">
+            <button class="preset-btn" data-days="7" onclick="applyDatePreset(7, this)">7 ngày qua</button>
+            <button class="preset-btn active" data-days="30" onclick="applyDatePreset(30, this)">30 ngày gần nhất</button>
+            <button class="preset-btn" data-days="90" onclick="applyDatePreset(90, this)">Quý này (90 ngày)</button>
+            <button class="preset-btn" data-days="0" onclick="applyDatePreset(0, this)">Toàn bộ lưu trữ</button>
+          </div>
+
+          <div class="date-inputs">
+            <span>Từ</span>
+            <input type="date" id="filterStart" onchange="onManualDateChange()" />
+            <span>đến</span>
+            <input type="date" id="filterEnd" onchange="onManualDateChange()" />
+            <select id="filterCategory" onchange="resetHighlightAndRender()">
+              <option value="ALL">Tất cả chủ thể / nhóm tin</option>
+            </select>
+            <button class="btn" onclick="syncFromGoogleSheet(true)" title="Tải lại dữ liệu mới nhất từ Google Sheets">↻ Làm mới Sheet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXECUTIVE HIGHLIGHT SUMMARY (ALL MATCHED ITEMS + PAGINATION) -->
+      <div class="highlight-box">
+        <div class="highlight-header">
+          <div class="highlight-title">
+            <span>Executive Highlight Tóm tắt</span>
+            <span class="highlight-badge" id="hlTotalBadge">0 tin trong khoảng chọn</span>
+          </div>
+          <div style="font-size:12px;color:var(--slate-500);" id="hlRangeText"></div>
+        </div>
+
+        <div class="highlight-stats" id="hlCategoryChips"></div>
+        <ul class="highlight-list" id="hlList"></ul>
+
+        <div class="pagination-bar" id="hlPagination"></div>
+      </div>
+
+      <!-- VERTICAL TIMELINE (NEWEST FIRST) -->
+      <div class="timeline-wrap" id="newsTimeline"></div>
+    </section>
+
+    <!-- MODULE 2: TỶ GIÁ & QUY ĐỔI KIỀU HỐI -->
+    <section id="panel-fx" class="module-panel">
+      <div class="grid-2">
+        <div class="panel-card">
+          <h3>Bảng Tỷ giá Tham chiếu &amp; Hành lang Kiều hối</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Cặp tiền tệ / Thị trường</th>
+                <th>Tỷ giá tham chiếu</th>
+                <th>Biến động 7D</th>
+                <th>Kênh chi trả ưu tiên</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>USD / VND</strong> (Việt Nam)</td><td>25.420 ₫</td><td>+0,18%</td><td>Viettel Money / Chuyển khoản 24/7</td></tr>
+              <tr><td><strong>USD / MZN</strong> (Mozambique)</td><td>63,90 MT</td><td>+0,05%</td><td>e-Mola (METIX / PawaPay)</td></tr>
+              <tr><td><strong>USD / KHR</strong> (Campuchia)</td><td>4.065 ៛</td><td>-0,12%</td><td>eMoney / Bakong KHQR</td></tr>
+              <tr><td><strong>USD / TZS</strong> (Tanzania)</td><td>2.645 TSh</td><td>+0,31%</td><td>HaloPesa / TIPS</td></tr>
+              <tr><td><strong>USD / PEN</strong> (Peru)</td><td>3,76 S/</td><td>-0,08%</td><td>Bipay / Tapp (BCRP)</td></tr>
+              <tr><td><strong>USD / HTG</strong> (Haiti)</td><td>131,50 G</td><td>+0,42%</td><td>Natcash / NatTransfer</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <h3>Công cụ Ước tính Quy đổi &amp; Phí Kiều hối</h3>
+          <p style="font-size:13px;color:var(--slate-600);margin-top:0;">So sánh chi phí nhận kiều hối trực tiếp vào ví điện tử so với nhận tiền mặt tại quầy.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:12px;color:var(--slate-600);display:block;margin-bottom:4px;">Số tiền gửi (USD)</label>
+              <input type="number" id="fxAmount" value="300" min="1" oninput="calcFx()" style="width:100%;padding:8px;border:1px solid var(--slate-200);border-radius:8px;" />
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--slate-600);display:block;margin-bottom:4px;">Thị trường nhận</label>
+              <select id="fxMarket" onchange="calcFx()" style="width:100%;padding:8px;border:1px solid var(--slate-200);border-radius:8px;">
+                <option value="25420|VND">Việt Nam (VND)</option>
+                <option value="63.9|MZN">Mozambique (MZN)</option>
+                <option value="4065|KHR">Campuchia (KHR)</option>
+                <option value="3.76|PEN">Peru (PEN)</option>
+                <option value="131.5|HTG">Haiti (HTG)</option>
+              </select>
+            </div>
+          </div>
+          <div id="fxResultBox" style="background:var(--bg-page);border:1px solid var(--slate-200);border-radius:10px;padding:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: CHÍNH SÁCH VÍ ĐIỆN TỬ -->
+    <section id="panel-policy" class="module-panel">
+      <div class="grid-3">
+        <div class="panel-card">
+          <h3>1. Khung eKYC &amp; Phân tầng Hạn mức</h3>
+          <p style="font-size:13.5px;color:var(--slate-700);">Phân tách 3 cấp tài khoản theo mức độ định danh: <strong>Basic USSD</strong> (nạp/rút nhỏ, không cần smartphone), <strong>Standard eKYC</strong> (đối chiếu CCCD/Hộ chiếu + sinh trắc học khuôn mặt), và <strong>Merchant Tier</strong> (tách bạch tài khoản thanh toán người bán theo chuẩn Peru/Mozambique).</p>
+        </div>
+        <div class="panel-card">
+          <h3>2. Quy tắc An ninh &amp; Kill-Switch 60 Phút</h3>
+          <p style="font-size:13.5px;color:var(--slate-700);">Áp dụng cơ chế <strong>khóa giao dịch rủi ro 24–48 giờ sau đổi SIM</strong>, đặt hạn mức theo giờ tại cổng liên thông ngân hàng–ví (bài học sự cố Ghana) và quy tắc thông báo sự cố trong <strong>60 phút</strong> tới NHTW &amp; khách hàng.</p>
+        </div>
+        <div class="panel-card">
+          <h3>3. Chính sách Phí MDR &amp; Liên thông Mở</h3>
+          <p style="font-size:13.5px;color:var(--slate-700);">Miễn hoặc giảm phí chuyển tiền P2P cơ bản để giữ chân người dùng trên mạng lưới liên thông (METIX, TIPS, Bakong, Tapp), dịch chuyển nguồn thu sang <strong>MDR người bán</strong> (0,3%–0,8%) và hoa hồng dịch vụ tài chính.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: MÔ HÌNH KINH DOANH -->
+    <section id="panel-bizmodel" class="module-panel">
+      <div class="panel-card">
+        <h3>Chuyển dịch Cơ cấu Doanh thu Ví Điện tử (2024 → 2030)</h3>
+        <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#F8FAFC;border-radius:10px;border:1px solid #E2E8F0;">
+          <rect x="24" y="24" width="230" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="139" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Giai đoạn 1: Nạp / Rút &amp; P2P</text>
+          <text x="139" y="74" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Phí rút tiền mặt đại lý (Cash-out)</text>
+          <text x="139" y="94" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Bán thẻ cào / Data viễn thông</text>
+          <text x="139" y="114" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#64748B">• Biên lợi nhuận giảm dần do liên thông</text>
+
+          <path d="M266 95h44" stroke="rgb(238,0,51)" stroke-width="2.5"/>
+          <polygon points="316,95 307,89 307,101" fill="rgb(238,0,51)"/>
+
+          <rect x="324" y="24" width="230" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="439" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Giai đoạn 2: Merchant &amp; Kiều hối</text>
+          <text x="439" y="74" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Mạng lưới QR tiểu thương (Bodega)</text>
+          <text x="439" y="94" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Kiều hối nhận thẳng vào ví (FX spread)</text>
+          <text x="439" y="114" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Chi trả hộ Chính phủ &amp; Doanh nghiệp</text>
+
+          <path d="M566 95h44" stroke="rgb(238,0,51)" stroke-width="2.5"/>
+          <polygon points="616,95 607,89 607,101" fill="rgb(238,0,51)"/>
+
+          <rect x="624" y="24" width="172" height="142" rx="10" fill="#0F172A"/>
+          <text x="710" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Giai đoạn 3: Tài chính số</text>
+          <text x="710" y="74" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#CBD5E1">• Tín dụng vi mô / BNPL</text>
+          <text x="710" y="94" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#CBD5E1">• Bảo hiểm vi mô &amp; Tiết kiệm</text>
+          <text x="710" y="114" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#FF809B">• Biên EBITDA 45–51%</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- MODULE 5: MÔ HÌNH TỔ CHỨC -->
+    <section id="panel-org" class="module-panel">
+      <div class="panel-card">
+        <h3>Mô hình Tổ chức Product-Led Pods &amp; Quản trị Rủi ro</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Khối / Pod Chức năng</th>
+              <th>Trọng tâm Vận hành</th>
+              <th>Chỉ số Đo lường Chính (KPI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Pod Thanh toán &amp; Merchant</strong></td><td>Mở rộng điểm chấp nhận QR/USSD, kết nối chuyển mạch quốc gia</td><td>Số điểm chấp nhận có giao dịch; Tỷ trọng thanh toán / tổng GD</td></tr>
+            <tr><td><strong>Pod Kiều hối &amp; Xuyên biên giới</strong></td><td>Hợp tác MTO quốc tế, tối ưu thanh khoản FX và hành lang nội bộ</td><td>Giá trị kiều hối nhận vào ví; Tỷ lệ giữ tiền trong ví</td></tr>
+            <tr><td><strong>Pod Tài chính số (Tín dụng &amp; Bảo hiểm)</strong></td><td>Chấm điểm tín dụng từ dữ liệu thuê bao viễn thông, hợp tác ngân hàng</td><td>Dư nợ giải ngân qua ví; Tỷ lệ nợ quá hạn (NPL &lt; 3%)</td></tr>
+            <tr><td><strong>Khối An ninh mạng, Tuân thủ &amp; Rủi ro</strong></td><td>Giám sát giao dịch 24/7, khóa ví sau đổi SIM, đối soát tài khoản đảm bảo</td><td>Thời gian cảnh báo sự cố (&lt; 60 phút); 0 sự cố gián đoạn &gt; 10 phút</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 6: GIỚI THIỆU (KNOWLEDGE ARCHITECTURE + HƯỚNG DẪN + GÓP Ý + LIÊN HỆ) -->
+    <section id="panel-about" class="module-panel">
+      <div class="panel-card">
+        <h3>Module 1: KNOWLEDGE ARCHITECTURE (Kiến trúc Dữ liệu &amp; Đồng bộ GitHub ↔ Google Sheets)</h3>
+        <p style="font-size:13.5px;color:var(--slate-600);margin-top:0;">Hệ thống được thiết kế theo mô hình Static Web trên <strong>GitHub Pages</strong> kết nối trực tiếp tới bảng tính <strong>Google Sheets (<code>fintech_news</code>)</strong> mà không cần máy chủ backend trung gian:</p>
+        <svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#F8FAFC;border-radius:10px;border:1px solid #E2E8F0;">
+          <rect x="24" y="25" width="220" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="134" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. Google Sheets (CMS)</text>
+          <text x="134" y="76" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Tab: fintech_news (A1:L...)</text>
+          <text x="134" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">• Cột nội dung &amp; nguồn tin</text>
+          <text x="134" y="116" text-anchor="middle" font-family="sans-serif" font-size="11" fill="rgb(238,0,51)" font-weight="600">• Cột svg_code (Vector tự vẽ)</text>
+
+          <path d="M254 85h46" stroke="rgb(238,0,51)" stroke-width="2.5"/>
+          <polygon points="306,85 297,79 297,91" fill="rgb(238,0,51)"/>
+
+          <rect x="314" y="25" width="210" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="419" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. Data Connector</text>
+          <text x="419" y="76" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Google Visualization / CSV</text>
+          <text x="419" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">hoặc Apps Script JSON</text>
+          <text x="419" y="116" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0F172A" font-weight="600">• Lọc status = Published</text>
+
+          <path d="M534 85h46" stroke="rgb(238,0,51)" stroke-width="2.5"/>
+          <polygon points="586,85 577,79 577,91" fill="rgb(238,0,51)"/>
+
+          <rect x="594" y="25" width="202" height="120" rx="10" fill="#0F172A"/>
+          <text x="695" y="54" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3. FINTECH HUB (GitHub)</text>
+          <text x="695" y="76" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#CBD5E1">• Executive Highlight phân trang</text>
+          <text x="695" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#CBD5E1">• Timeline 30 ngày + SVG Sanitizer</text>
+          <text x="695" y="116" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#FF809B">• Bình luận trực tiếp dạng FB</text>
+        </svg>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel-card">
+          <h3>Module 2: Hướng dẫn sử dụng</h3>
+          <ol style="padding-left:18px;margin:0;color:var(--slate-700);font-size:13.5px;">
+            <li style="margin-bottom:6px;">Nhập bản tin mới vào tab <code>fintech_news</code> trên Google Sheets (đặt <code>status = Published</code>).</li>
+            <li style="margin-bottom:6px;">Dán mã <code>&lt;svg viewBox="0 0 320 110"...&gt;</code> vào cột <code>svg_code</code> để tự tạo hình minh họa.</li>
+            <li>Mở website trên GitHub hoặc bấm <strong>↻ Làm mới Sheet</strong> để cập nhật ngay lập tức.</li>
+          </ol>
+        </div>
+
+        <div class="panel-card">
+          <h3>Module 3: Góp ý &amp; Đề xuất</h3>
+          <textarea id="feedbackInput" rows="3" placeholder="Nhập đề xuất bổ sung chuyên mục hoặc góp ý giao diện..." style="width:100%;padding:8px;border:1px solid var(--slate-200);border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:8px;"></textarea>
+          <button class="btn btn-red" onclick="submitQuickFeedback()">Gửi góp ý vào hệ thống</button>
+        </div>
+
+        <div class="panel-card">
+          <h3>Module 4: Liên hệ &amp; Quản trị</h3>
+          <p style="font-size:13.5px;color:var(--slate-700);margin:0 0 8px;"><strong>Đầu mối vận hành:</strong> Tổ Nghiên cứu &amp; Phát triển Fintech</p>
+          <p style="font-size:13px;color:var(--slate-600);margin:0 0 8px;">Nguồn dữ liệu liên kết: <a href="https://docs.google.com/spreadsheets/d/1VHwTziptB6BSAihST6BMp_81HbhwSBHzEbJu4aFVyp8/edit?gid=0#gid=0" target="_blank" rel="noopener" style="color:var(--red);font-weight:600;">Google Sheet fintech_news ↗</a></p>
+          <button class="btn" onclick="openSheetConfigModal()">Thiết lập URL Apps Script / Sheet</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div><strong style="color:var(--slate-900);"><span style="color:var(--red);">FINTECH</span> HUB</strong> • Cổng Tri thức &amp; Giám sát Thị trường Ví Điện tử</div>
+    <div>Tự động đồng bộ từ Google Sheets (<code>fintech_news</code>) • Triển khai tĩnh trên GitHub Pages</div>
+  </footer>
+
+  <!-- ================= REVIEWER COMMENT DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="commentDrawer">
+    <div class="drawer-head">
+      <strong style="font-size:15px;">Tổng hợp Bình luận &amp; Ghi chú</strong>
+      <button class="btn" onclick="closeDrawer()">Đóng</button>
+    </div>
+    <div class="drawer-body" id="drawerList"></div>
+    <div class="drawer-foot">
+      <button class="btn" style="flex:1;" onclick="copyCommentsJson()">Sao chép JSON</button>
+      <button class="btn btn-dark" style="flex:1;" onclick="downloadCommentsJson()">Tải file JSON</button>
+    </div>
+  </aside>
+
+  <!-- ================= SHEET CONFIG MODAL ================= -->
+  <div class="modal-box" id="sheetModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:16px;">Kết nối Dữ liệu Google Sheets (<code>fintech_news</code>)</strong>
+      <button class="btn" onclick="closeSheetConfigModal()">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--slate-600);margin-top:0;">
+      Website mặc định tự động đọc trực tiếp từ Google Sheet của bạn (tab <code>fintech_news</code>, <code>gid=0</code>). Nếu bạn đã triển khai <strong>Google Apps Script Web App</strong>, có thể dán URL <code>.../exec</code> vào ô bên dưới để ưu tiên dùng API JSON:
+    </p>
+    <input type="text" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec (Tùy chọn)" style="width:100%;padding:8px 10px;border:1px solid var(--slate-200);border-radius:8px;font-size:13px;margin-bottom:12px;" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn" onclick="resetSheetConfig()">Dùng Sheet mặc định</button>
+      <button class="btn btn-red" onclick="saveSheetConfig()">Lưu &amp; Đồng bộ ngay</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GOOGLE SHEET CONNECTION CONFIG (GITHUB PAGES READY)
+    // =========================================================================
+    const DEFAULT_SHEET_ID = "1VHwTziptB6BSAihST6BMp_81HbhwSBHzEbJu4aFVyp8";
+    const DEFAULT_SHEET_NAME = "fintech_news";
+    const DEFAULT_GID = "0";
+    const STORAGE_KEY_COMMENTS = "fintech_hub_comments_v2";
+    const STORAGE_KEY_SCRIPT_URL = "fintech_hub_apps_script_url";
+
+    // Fallback data matching the exact 8 rows in fintech_news in case browser blocks offline/sandbox network
+    const FALLBACK_NEWS = [
+      {
+        id: "FIN-2026-015",
+        published_date: "2026-12-14",
+        title: "Ngân hàng Trung ương Philippines lấy ý kiến quy định mở khởi tạo thanh toán (Open Payment Initiation)",
+        category: "Hạ tầng & Pháp lý",
+        region_market: "Philippines",
+        priority: "High",
+        highlight_summary: "BSP đề xuất cho phép bên thứ ba được cấp phép khởi tạo thanh toán trực tiếp từ tài khoản ngân hàng hoặc ví điện tử khi khách hàng đồng ý.",
+        body: "Ngân hàng Trung ương Philippines (BSP) đang hoàn tất lấy ý kiến dự thảo thông tư cho phép các tổ chức cung cấp dịch vụ khởi tạo thanh toán (vốn tối thiểu 5 triệu peso) kết nối trực tiếp vào tài khoản ngân hàng và ví điện tử. Động thái này thúc đẩy cạnh tranh mở tương tự mô hình UPI và Tapp.",
+        source_name: "Fintech News Philippines",
+        source_url: "https://fintechnews.ph",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="20" y="22" width="84" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="62" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">BANK / WALLET</text><text x="62" y="68" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#64748B">User Consent</text><path d="M112 55h96" stroke="rgb(238,0,51)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="212,55 204,50 204,60" fill="rgb(238,0,51)"/><rect x="132" y="34" width="56" height="16" rx="4" fill="rgba(238,0,51,0.1)"/><text x="160" y="45" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="rgb(238,0,51)">OPEN API</text><rect x="218" y="22" width="82" height="66" rx="8" fill="#0F172A"/><text x="259" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">INITIATOR</text><text x="259" y="68" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94A3B8">Instant Pay</text></svg>'
+      },
+      {
+        id: "FIN-2026-014",
+        published_date: "2026-12-10",
+        title: "Airtel Money tăng tốc dịch vụ cảnh báo cuộc gọi rác bằng AI và mở rộng định giá 7 tỷ USD sau IPO",
+        category: "Ví Nhà mạng",
+        region_market: "Châu Phi",
+        priority: "Normal",
+        highlight_summary: "Airtel Money đạt 54,1 triệu khách hàng (41% thuê bao Airtel dùng ví), biên EBITDA 50,8% và triển khai lớp AI cảnh báo lừa đảo viễn thông.",
+        body: "Sau thương vụ niêm yết tại London với định giá khoảng 7 tỷ USD, Airtel Money tiếp tục khai thác lợi thế dữ liệu nhà mạng với ARPU 2,30 USD/tháng và triển khai công cụ cảnh báo cuộc gọi lừa đảo theo thời gian thực tại Malawi nhằm bảo vệ giao dịch ví.",
+        source_name: "The Paypers",
+        source_url: "https://thepaypers.com",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="24" y="72" width="44" height="20" rx="4" fill="#CBD5E1"/><rect x="82" y="56" width="44" height="36" rx="4" fill="#64748B"/><rect x="140" y="38" width="44" height="54" rx="4" fill="#0F172A"/><rect x="198" y="22" width="44" height="70" rx="4" fill="rgb(238,0,51)"/><text x="220" y="16" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="rgb(238,0,51)">50.8%</text><text x="275" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0F172A">$7B</text><text x="275" y="64" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#64748B">Valuation</text></svg>'
+      },
+      {
+        id: "FIN-2026-013",
+        published_date: "2026-12-07",
+        title: "Thủ đoạn chiếm quyền SIM và giả mạo sinh trắc học AI chiếm đoạt hơn 23 tỷ đồng",
+        category: "An ninh mạng",
+        region_market: "Việt Nam",
+        priority: "Alert",
+        highlight_summary: "Cảnh báo đổi SIM trái phép kết hợp deepfake vượt xác thực sinh trắc học; củng cố yêu cầu khóa ví 24–48h sau đổi SIM.",
+        body: "Cơ quan chức năng cảnh báo thủ đoạn cấu kết đổi SIM trái phép và dùng camera ảo deepfake vượt qua bước xác thực khuôn mặt để chiếm đoạt tài sản. Các ví điện tử cần áp dụng quy tắc khóa giao dịch rủi ro sau đổi SIM và cảnh báo sớm.",
+        source_name: "Báo Giáo dục & Thời đại",
+        source_url: "https://giaoducthoidai.vn/thu-doan-tinh-vi-chiem-quyen-sim-be-khoa-sinh-trac-hoc-chiem-doat-tai-san-post802157.html",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><path d="M75 20 L110 34 V60 C110 80 75 94 75 94 C75 94 40 80 40 60 V34 Z" fill="#0F172A"/><path d="M64 56 L72 64 L88 46" fill="none" stroke="rgb(238,0,51)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="135" y="26" width="160" height="24" rx="5" fill="rgba(238,0,51,0.1)"/><text x="145" y="42" font-family="sans-serif" font-size="10" font-weight="700" fill="rgb(238,0,51)">ALERT: SIM SWAP + AI FACE</text><rect x="135" y="58" width="160" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="145" y="74" font-family="sans-serif" font-size="10" font-weight="600" fill="#334155">Rule: Lock Wallet 24-48h</text></svg>'
+      },
+      {
+        id: "FIN-2026-012",
+        published_date: "2026-12-02",
+        title: "GCash ra mắt ví du lịch tạm GTourist cho 110 quốc tịch và thử nghiệm No Signal Pay",
+        category: "GCash",
+        region_market: "Philippines",
+        priority: "High",
+        highlight_summary: "GTourist mở rộng 110 quốc tịch quét QR tại 2,5 triệu điểm; No Signal Pay thử nghiệm NFC không cần mạng trên Android.",
+        body: "Ví tạm GTourist thời hạn 30 ngày cho phép khách quốc tế đăng ký bằng hộ chiếu và liên kết thẻ Visa/Mastercard để quét tại hơn 2,5 triệu điểm QR Ph. Song song, GCash thử nghiệm No Signal Pay thanh toán chạm NFC không cần kết nối internet trên Android.",
+        source_name: "PR Newswire",
+        source_url: "https://www.gcash.com/promos",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="22" y="20" width="125" height="70" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="52" cy="55" r="16" fill="rgba(238,0,51,0.1)"/><text x="52" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="800" fill="rgb(238,0,51)">QR</text><text x="80" y="48" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">GTourist</text><text x="80" y="64" font-family="sans-serif" font-size="9" fill="#64748B">110 Quốc tịch</text><rect x="170" y="20" width="128" height="70" rx="8" fill="#0F172A"/><circle cx="202" cy="55" r="16" fill="rgba(238,0,51,0.25)"/><text x="202" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">NFC</text><text x="228" y="48" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Offline Pay</text><text x="228" y="64" font-family="sans-serif" font-size="9" fill="#94A3B8">No Signal</text></svg>'
+      },
+      {
+        id: "FIN-2026-011",
+        published_date: "2026-11-28",
+        title: "Ngân hàng Trung ương Mozambique công bố ví điện tử chiếm 53,48% thanh toán điện tử toàn quốc",
+        category: "Hạ tầng & Pháp lý",
+        region_market: "Mozambique",
+        priority: "High",
+        highlight_summary: "Ví điện tử đạt 512.149 đại lý, vượt xa máy POS; BdM yêu cầu nâng chuẩn an ninh mạng ví tiệm cận ngân hàng theo Luật 15/2026.",
+        body: "Bản tin Ổn định tài chính tháng 11/2026 của Ngân hàng Trung ương Mozambique (BdM) ghi nhận các tổ chức tiền điện tử chiếm 53,48% giao dịch thanh toán điện tử với hơn nửa triệu đại lý, đồng thời siết quy định an toàn vận hành theo Luật 15/2026.",
+        source_name: "Diário Económico",
+        source_url: "https://www.bancomoc.mz",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><circle cx="80" cy="55" r="34" fill="none" stroke="#CBD5E1" stroke-width="10"/><circle cx="80" cy="55" r="34" fill="none" stroke="rgb(238,0,51)" stroke-width="10" stroke-dasharray="114 214" transform="rotate(-90 80 55)"/><text x="80" y="59" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0F172A">53.5%</text><text x="135" y="44" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">Thị phần Ví Điện Tử</text><text x="135" y="62" font-family="sans-serif" font-size="10" fill="#475569">512,149 Đại lý vs 36,271 POS</text><text x="135" y="78" font-family="sans-serif" font-size="10" font-weight="600" fill="rgb(238,0,51)">Hệ thống METIX tức thời</text></svg>'
+      },
+      {
+        id: "FIN-2026-010",
+        published_date: "2026-11-26",
+        title: "MTN MoMo nộp hồ sơ xin giấy phép ngân hàng tại Nigeria và mở rộng tài chính ở Ghana, Rwanda",
+        category: "Ví Nhà mạng",
+        region_market: "Châu Phi",
+        priority: "Normal",
+        highlight_summary: "MTN MoMo đạt 70 triệu người dùng hoạt động tháng, giá trị giao dịch vượt 500 tỷ USD trong 9 tháng đầu năm 2026.",
+        body: "Sau khi đạt quy mô 70 triệu MAU, MTN MoMo chính thức nộp hồ sơ xin giấy phép ngân hàng khu vực tại Nigeria và giấy phép dịch vụ tài chính tại Ghana, Rwanda nhằm mở rộng mảng huy động tiền gửi và tín dụng số.",
+        source_name: "TechTrends Kenya",
+        source_url: "https://techtrendske.co.ke",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="24" y="25" width="110" height="60" rx="8" fill="#0F172A"/><text x="79" y="52" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">70M MAU</text><text x="79" y="70" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#94A3B8">&gt;$500B Volume</text><path d="M144 55h34" stroke="rgb(238,0,51)" stroke-width="2.5"/><polygon points="184,55 176,50 176,60" fill="rgb(238,0,51)"/><rect x="192" y="25" width="104" height="60" rx="8" fill="#FFFFFF" stroke="rgb(238,0,51)" stroke-width="1.5"/><text x="244" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="rgb(238,0,51)">BANK LICENSE</text><text x="244" y="70" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">NG • GH • RW</text></svg>'
+      },
+      {
+        id: "FIN-2026-009",
+        published_date: "2026-11-25",
+        title: "Ant International và BNY ký MoU về ngoại hối 24/7 và tiền gửi mã hóa xuyên biên giới",
+        category: "Ant / Alipay",
+        region_market: "Global",
+        priority: "High",
+        highlight_summary: "Hợp tác thúc đẩy thanh khoản ngoại hối 24/7, quản lý ngân quỹ thời gian thực và tiền gửi mã hóa cho mạng lưới Alipay+.",
+        body: "Ant International ký biên bản ghi nhớ với ngân hàng BNY nhằm phát triển hạ tầng chuyển đổi ngoại hối 24/7 và tiền gửi mã hóa, giúp tối ưu thanh khoản xuyên biên giới ngoài giờ giao dịch ngân hàng truyền thống.",
+        source_name: "The Paypers",
+        source_url: "https://thepaypers.com",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="20" y="28" width="82" height="54" rx="8" fill="#0F172A"/><text x="61" y="59" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">ALIPAY+</text><circle cx="160" cy="55" r="24" fill="rgba(238,0,51,0.1)" stroke="rgb(238,0,51)" stroke-width="1.5"/><text x="160" y="53" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="rgb(238,0,51)">24/7 FX</text><text x="160" y="65" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0F172A">Tokenized</text><line x1="102" y1="55" x2="136" y2="55" stroke="#64748B" stroke-width="1.5"/><line x1="184" y1="55" x2="218" y2="55" stroke="#64748B" stroke-width="1.5"/><rect x="218" y="28" width="82" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="259" y="59" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">BNY BANK</text></svg>'
+      },
+      {
+        id: "FIN-2026-008",
+        published_date: "2026-11-23",
+        title: "Ngân hàng Trung ương Peru chuẩn bị thí điểm nền tảng thanh toán mở Tapp từ 23/12/2026",
+        category: "Hạ tầng & Pháp lý",
+        region_market: "Peru",
+        priority: "High",
+        highlight_summary: "NHTW Peru (BCRP) vận hành nền tảng mở Tapp thay thế thế độc quyền CCE của ngân hàng, mở cửa cho các ví fintech như Bipay.",
+        body: "Khác với hệ thống bù trừ CCE khép kín do ngân hàng chi phối trước đây, nền tảng bán lẻ tức thời Tapp do chính BCRP sở hữu và ban hành luật chơi cho phép fintech khởi tạo thanh toán trực tiếp từ tài khoản ngân hàng khác.",
+        source_name: "Gestión",
+        source_url: "https://gestion.pe",
+        status: "Published",
+        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="20" y="22" width="115" height="66" rx="8" fill="#E2E8F0"/><text x="77" y="48" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#475569">Trước: CCE Khép kín</text><text x="77" y="65" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#64748B">Ngân hàng chi phối</text><path d="M145 55h28" stroke="rgb(238,0,51)" stroke-width="2.5"/><polygon points="179,55 171,50 171,60" fill="rgb(238,0,51)"/><rect x="186" y="22" width="114" height="66" rx="8" fill="#0F172A"/><text x="243" y="48" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">Tapp (BCRP Mở)</text><text x="243" y="65" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#FF809B">23/12/2026 • Fintech</text></svg>'
+      }
+    ];
+
+    let NEWS_ITEMS = [];
+    let HL_PAGE = 1;
+    const HL_PAGE_SIZE = 4;
+    const EXPANDED_COMMENTS = new Set();
+    const OPEN_COMMENT_BOXES = new Set();
+
+    // Seed sample comments so Facebook-style comment thread + "Xem thêm" is immediately demonstrable
+    const DEFAULT_COMMENTS = {
+      "FIN-2026-015": [
+        { id: "c1", author: "Minh Quân", text: "Mô hình Open Payment Initiation này rất sát với hướng BCRP triển khai Tapp tại Peru.", time: "2 giờ trước", likes: 3, liked: false, replies: [] },
+        { id: "c2", author: "Lan Anh", text: "Vốn tối thiểu 5 triệu peso (~88.000 USD) là ngưỡng khá mở cho fintech trung bình.", time: "1 giờ trước", likes: 2, liked: false, replies: [] },
+        { id: "c3", author: "Hoàng Nam", text: "Cần đối chiếu thêm quy định chia sẻ phí giữa ngân hàng giữ tài khoản và bên khởi tạo.", time: "45 phút trước", likes: 1, liked: false, replies: [] },
+        { id: "c4", author: "Thu Hà", text: "Đã lưu vào nhóm Chính sách Ví điện tử để theo dõi lộ trình quý I/2027.", time: "15 phút trước", likes: 1, liked: false, replies: [] }
+      ]
+    };
+
+    function loadCommentsStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_COMMENTS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
+    }
+    let COMMENTS_STORE = loadCommentsStore();
+
+    function saveCommentsStore() {
+      try { localStorage.setItem(STORAGE_KEY_COMMENTS, JSON.stringify(COMMENTS_STORE)); } catch (e) {}
+      updateDrawerBadge();
+    }
+
+    // =========================================================================
+    // 2. GOOGLE SHEET FETCHERS (APPS SCRIPT JSON OR GOOGLE GVIZ / CSV)
+    // =========================================================================
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncLabel");
+      dot.className = "sync-indicator " + state;
+      label.textContent = text;
+    }
+
+    function normalizeDateStr(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      // Handle Google gviz Date(YYYY,M,D) format
+      const gvizMatch = s.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})\)/);
+      if (gvizMatch) {
+        const y = gvizMatch[1];
+        const m = String(Number(gvizMatch[2]) + 1).padStart(2, "0");
+        const d = String(Number(gvizMatch[3])).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) return dt.toISOString().slice(0, 10);
+      return s;
+    }
+
+    // Parse Google Visualization JSONP/JSON response (works cleanly on GitHub Pages for public/link-shared Sheets)
+    async function fetchViaGviz(sheetId, sheetName, gid) {
+      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&gid=${gid}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+      const parsed = JSON.parse(jsonStr);
+      const cols = (parsed.table.cols || []).map(c => (c.label || c.id || "").trim());
+      const rows = parsed.table.rows || [];
+
+      // If headers are in row 0 instead of col labels, handle gracefully
+      let headerNames = cols;
+      let dataRows = rows;
+      if (!headerNames.includes("title") && rows.length > 0) {
+        headerNames = (rows[0].c || []).map(cell => (cell && cell.v ? String(cell.v).trim() : ""));
+        dataRows = rows.slice(1);
+      }
+
+      return dataRows.map(r => {
+        const obj = {};
+        (r.c || []).forEach((cell, i) => {
+          const key = headerNames[i];
+          if (!key) return;
+          const rawVal = cell ? (cell.f && key !== "published_date" ? cell.f : cell.v) : "";
+          obj[key] = key === "published_date" ? normalizeDateStr(cell ? cell.v : "") : (rawVal ?? "");
+        });
+        return obj;
+      });
+    }
+
+    async function syncFromGoogleSheet(manual = false) {
+      setSyncStatus("loading", "Đang đồng bộ Sheet...");
+      const customScriptUrl = localStorage.getItem(STORAGE_KEY_SCRIPT_URL) || "";
+
+      try {
+        let rawItems = [];
+        if (customScriptUrl.trim()) {
+          const res = await fetch(customScriptUrl.trim());
+          const data = await res.json();
+          rawItems = Array.isArray(data) ? data : (data.items || []);
+        } else {
+          rawItems = await fetchViaGviz(DEFAULT_SHEET_ID, DEFAULT_SHEET_NAME, DEFAULT_GID);
+        }
+
+        const cleaned = rawItems
+          .map(item => ({
+            ...item,
+            published_date: normalizeDateStr(item.published_date)
+          }))
+          .filter(item => String(item.status || "Published").trim().toLowerCase() === "published" && item.title)
+          .sort((a, b) => String(b.published_date).localeCompare(String(a.published_date)));
+
+        if (cleaned.length > 0) {
+          NEWS_ITEMS = cleaned;
+          setSyncStatus("", `Đã đồng bộ (${NEWS_ITEMS.length} tin)`);
+        } else {
+          throw new Error("Empty sheet");
+        }
+      } catch (err) {
+        NEWS_ITEMS = [...FALLBACK_NEWS].sort((a, b) => b.published_date.localeCompare(a.published_date));
+        setSyncStatus("fallback", manual ? "Dùng dữ liệu đệm (Kiểm tra quyền Sheet)" : `Dữ liệu mẫu (${NEWS_ITEMS.length} tin)`);
+      }
+
+      populateCategoryFilter();
+      resetHighlightAndRender();
+    }
+
+    // =========================================================================
+    // 3. SAFE SVG SANITIZER FOR `svg_code` COLUMN
+    // =========================================================================
+    function sanitizeSvg(rawSvg) {
+      if (!rawSvg || typeof rawSvg !== "string") return "";
+      const trimmed = rawSvg.trim();
+      if (!trimmed.startsWith("<svg")) return "";
+      const doc = new DOMParser().parseFromString(trimmed, "image/svg+xml");
+      const svgEl = doc.querySelector("svg");
+      if (!svgEl || doc.querySelector("parsererror")) return "";
+
+      const allowedTags = new Set([
+        "svg", "g", "path", "rect", "circle", "ellipse",
+        "line", "polyline", "polygon", "text", "tspan",
+        "defs", "lineargradient", "radialgradient", "stop", "clippath"
+      ]);
+      svgEl.querySelectorAll("*").forEach(el => {
+        if (!allowedTags.has(el.tagName.toLowerCase())) {
+          el.remove();
+          return;
+        }
+        Array.from(el.attributes).forEach(attr => {
+          const n = attr.name.toLowerCase();
+          const v = attr.value.trim().toLowerCase();
+          if (n.startsWith("on") || v.startsWith("javascript:")) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+
+      if (!svgEl.getAttribute("viewBox")) svgEl.setAttribute("viewBox", "0 0 320 110");
+      svgEl.style.width = "100%";
+      svgEl.style.height = "auto";
+      svgEl.style.display = "block";
+      return svgEl.outerHTML;
+    }
+
+    // =========================================================================
+    // 4. DATE RANGE (DEFAULT 30 DAYS FROM TODAY) & FILTERING
+    // =========================================================================
+    function initDefaultDates() {
+      const today = new Date();
+      const start = new Date();
+      start.setDate(today.getDate() - 30);
+      document.getElementById("filterEnd").value = today.toISOString().slice(0, 10);
+      document.getElementById("filterStart").value = start.toISOString().slice(0, 10);
+    }
+
+    function applyDatePreset(days, btn) {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const endEl = document.getElementById("filterEnd");
+      const startEl = document.getElementById("filterStart");
+      if (days === 0) {
+        startEl.value = "";
+        endEl.value = "";
+      } else {
+        const today = new Date();
+        const past = new Date();
+        past.setDate(today.getDate() - days);
+        endEl.value = today.toISOString().slice(0, 10);
+        startEl.value = past.toISOString().slice(0, 10);
+      }
+      resetHighlightAndRender();
+    }
+
+    function onManualDateChange() {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      resetHighlightAndRender();
+    }
+
+    function populateCategoryFilter() {
+      const sel = document.getElementById("filterCategory");
+      const current = sel.value;
+      const cats = [...new Set(NEWS_ITEMS.map(i => i.category).filter(Boolean))];
+      sel.innerHTML = '<option value="ALL">Tất cả chủ thể / nhóm tin</option>' +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (cats.includes(current)) sel.value = current;
+    }
+
+    function getFilteredNews() {
+      const start = document.getElementById("filterStart").value;
+      const end = document.getElementById("filterEnd").value;
+      const cat = document.getElementById("filterCategory").value;
+      const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+
+      return NEWS_ITEMS.filter(item => {
+        const d = item.published_date || "";
+        const okDate = (!start || d >= start) && (!end || d <= end);
+        const okCat = cat === "ALL" || item.category === cat;
+        const okQuery = !q || [item.title, item.highlight_summary, item.body, item.category, item.region_market]
+          .join(" ").toLowerCase().includes(q);
+        return okDate && okCat && okQuery;
+      });
+    }
+
+    function resetHighlightAndRender() {
+      HL_PAGE = 1;
+      renderNewsSection();
+    }
+
+    // =========================================================================
+    // 5. RENDER EXECUTIVE HIGHLIGHT (PAGINATED) + VERTICAL TIMELINE + FB COMMENTS
+    // =========================================================================
+    function renderNewsSection() {
+      const filtered = getFilteredNews();
+      const start = document.getElementById("filterStart").value;
+      const end = document.getElementById("filterEnd").value;
+
+      document.getElementById("hlTotalBadge").textContent = `${filtered.length} tin trong khoảng chọn`;
+      document.getElementById("hlRangeText").textContent = (start || end)
+        ? `Khoảng thời gian: ${start || "Đầu kỳ"} → ${end || "Hiện tại"}`
+        : "Hiển thị toàn bộ kho lưu trữ";
+
+      // Category breakdown chips
+      const catCounts = {};
+      filtered.forEach(i => { catCounts[i.category] = (catCounts[i.category] || 0) + 1; });
+      document.getElementById("hlCategoryChips").innerHTML = Object.entries(catCounts)
+        .map(([k, v]) => `<span class="stat-chip"><strong>${escapeHtml(k)}:</strong> ${v} tin</span>`)
+        .join("");
+
+      // Paginate ALL matched items in Executive Highlight
+      const totalPages = Math.max(1, Math.ceil(filtered.length / HL_PAGE_SIZE));
+      if (HL_PAGE > totalPages) HL_PAGE = totalPages;
+      const sliceStart = (HL_PAGE - 1) * HL_PAGE_SIZE;
+      const pageItems = filtered.slice(sliceStart, sliceStart + HL_PAGE_SIZE);
+
+      const hlListEl = document.getElementById("hlList");
+      if (!filtered.length) {
+        hlListEl.innerHTML = `<li class="highlight-item"><p>Không có bản tin nào trong khoảng thời gian hoặc bộ lọc đã chọn.</p></li>`;
+      } else {
+        hlListEl.innerHTML = pageItems.map(item => `
+          <li class="highlight-item">
+            <div class="highlight-item-top">
+              <span><strong>${escapeHtml(item.category)}</strong> • ${escapeHtml(item.region_market || "")}</span>
+              <span>${escapeHtml(item.published_date)}</span>
+            </div>
+            <a href="#news-${escapeHtml(item.id)}">${escapeHtml(item.title)}</a>
+            <p>${escapeHtml(item.highlight_summary || "")}</p>
+          </li>
+        `).join("");
+      }
+
+      // Render pagination controls
+      const pagEl = document.getElementById("hlPagination");
+      if (filtered.length <= HL_PAGE_SIZE) {
+        pagEl.innerHTML = `<span>Trang 1 / 1 • Tổng ${filtered.length} tin</span>`;
+      } else {
+        let btns = `<button class="page-btn" ${HL_PAGE === 1 ? "disabled" : ""} onclick="goHlPage(${HL_PAGE - 1})">← Trước</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+          btns += `<button class="page-btn ${p === HL_PAGE ? "active" : ""}" onclick="goHlPage(${p})">${p}</button>`;
+        }
+        btns += `<button class="page-btn" ${HL_PAGE === totalPages ? "disabled" : ""} onclick="goHlPage(${HL_PAGE + 1})">Sau →</button>`;
+        pagEl.innerHTML = `<span>Trang ${HL_PAGE} / ${totalPages} • Tổng ${filtered.length} tin</span><div class="page-btns">${btns}</div>`;
+      }
+
+      // Render Vertical Timeline
+      const timelineEl = document.getElementById("newsTimeline");
+      if (!filtered.length) {
+        timelineEl.innerHTML = `<div class="panel-card"><p style="margin:0;color:var(--slate-600);">Không tìm thấy bản tin phù hợp. Hãy thử mở rộng khoảng ngày hoặc chọn <strong>Toàn bộ lưu trữ</strong>.</p></div>`;
+        return;
+      }
+
+      timelineEl.innerHTML = filtered.map(item => {
+        const isAlert = String(item.priority || "").toLowerCase() === "alert";
+        const svgHtml = sanitizeSvg(item.svg_code);
+        const comments = COMMENTS_STORE[item.id] || [];
+        const totalCommentsCount = comments.reduce((acc, c) => acc + 1 + (c.replies ? c.replies.length : 0), 0);
+        const isExpanded = EXPANDED_COMMENTS.has(item.id);
+        const visibleComments = isExpanded ? comments : comments.slice(0, 3);
+        const hiddenCount = Math.max(0, comments.length - 3);
+        const isBoxOpen = OPEN_COMMENT_BOXES.has(item.id) || comments.length > 0;
+
+        return `
+          <article class="news-card ${isAlert ? "is-alert" : ""}" id="news-${escapeHtml(item.id)}">
+            <div class="news-meta">
+              <div class="news-tags">
+                <span class="tag ${isAlert ? "tag-alert" : ""}">${escapeHtml(item.category)}</span>
+                ${item.region_market ? `<span class="tag">${escapeHtml(item.region_market)}</span>` : ""}
+                <span style="font-family:monospace;font-size:11px;color:var(--slate-400);">${escapeHtml(item.id)}</span>
+              </div>
+              <strong style="color:var(--slate-700);">${escapeHtml(item.published_date)}</strong>
+            </div>
+
+            <div class="news-grid" style="${svgHtml ? "" : "grid-template-columns:1fr;"}">
+              <div>
+                <h3 class="news-title">${escapeHtml(item.title)}</h3>
+                <p class="news-body">${escapeHtml(item.body)}</p>
+              </div>
+              ${svgHtml ? `<div class="news-svg-box">${svgHtml}</div>` : ""}
+            </div>
+
+            <div class="news-footer">
+              <div>
+                ${item.source_url
+                  ? `Nguồn: <a class="source-anchor" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener">${escapeHtml(item.source_name || item.source_url)} ↗</a>`
+                  : `Nguồn: ${escapeHtml(item.source_name || "Tổng hợp nội bộ")}`}
+              </div>
+              <button class="btn" onclick="toggleCommentBox('${escapeHtml(item.id)}')">
+                💬 Comment ${totalCommentsCount > 0 ? `(${totalCommentsCount})` : ""}
+              </button>
+            </div>
+
+            <!-- FACEBOOK-STYLE INLINE COMMENTS (MAX 3 BY DEFAULT) -->
+            <div class="fb-comments ${isBoxOpen ? "open" : ""}" id="comments-box-${escapeHtml(item.id)}">
+              ${visibleComments.map(c => `
+                <div class="fb-comment-item">
+                  <div class="fb-avatar">${escapeHtml((c.author || "U")[0].toUpperCase())}</div>
+                  <div class="fb-bubble-wrap">
+                    <div class="fb-bubble">
+                      <div class="fb-author">${escapeHtml(c.author)}</div>
+                      <div class="fb-text">${escapeHtml(c.text)}</div>
+                    </div>
+                    <div class="fb-actions">
+                      <button class="fb-act-btn ${c.liked ? "liked" : ""}" onclick="toggleLikeComment('${escapeHtml(item.id)}', '${escapeHtml(c.id)}')">
+                        Thích ${c.likes > 0 ? `(${c.likes})` : ""}
+                      </button>
+                      <button class="fb-act-btn" onclick="focusReply('${escapeHtml(item.id)}', '${escapeHtml(c.id)}', '${escapeHtml(c.author)}')">Phản hồi</button>
+                      <span>${escapeHtml(c.time || "Vừa xong")}</span>
+                      <button class="fb-act-btn" onclick="deleteComment('${escapeHtml(item.id)}', '${escapeHtml(c.id)}')">Xóa</button>
+                    </div>
+
+                    ${(c.replies && c.replies.length) ? `
+                      <div class="fb-replies">
+                        ${c.replies.map(r => `
+                          <div class="fb-comment-item" style="margin-bottom:6px;">
+                            <div class="fb-avatar red" style="width:24px;height:24px;font-size:10.5px;">${escapeHtml((r.author || "U")[0].toUpperCase())}</div>
+                            <div class="fb-bubble-wrap">
+                              <div class="fb-bubble" style="padding:6px 10px;">
+                                <div class="fb-author">${escapeHtml(r.author)}</div>
+                                <div class="fb-text">${escapeHtml(r.text)}</div>
+                              </div>
+                              <div class="fb-actions"><span>${escapeHtml(r.time || "Vừa xong")}</span></div>
+                            </div>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+
+                    <div class="fb-input-row" id="reply-row-${escapeHtml(item.id)}-${escapeHtml(c.id)}" style="display:none;margin-top:6px;">
+                      <input type="text" id="reply-input-${escapeHtml(item.id)}-${escapeHtml(c.id)}" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter') submitReply('${escapeHtml(item.id)}', '${escapeHtml(c.id)}')" />
+                      <button class="btn btn-red" style="padding:5px 10px;font-size:12px;" onclick="submitReply('${escapeHtml(item.id)}', '${escapeHtml(c.id)}')">Gửi</button>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+
+              ${hiddenCount > 0 && !isExpanded ? `
+                <button class="fb-more-btn" onclick="expandAllComments('${escapeHtml(item.id)}')">Xem thêm ${hiddenCount} bình luận...</button>
+              ` : (comments.length > 3 && isExpanded ? `
+                <button class="fb-more-btn" onclick="collapseComments('${escapeHtml(item.id)}')">Thu gọn bình luận</button>
+              ` : "")}
+
+              <div class="fb-input-row">
+                <div class="fb-avatar red">B</div>
+                <input type="text" id="comment-input-${escapeHtml(item.id)}" placeholder="Viết bình luận dưới dạng Người duyệt (nhấn Enter để gửi)..." onkeydown="if(event.key==='Enter') addComment('${escapeHtml(item.id)}')" />
+                <button class="btn btn-red" onclick="addComment('${escapeHtml(item.id)}')">Gửi</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function goHlPage(p) {
+      HL_PAGE = p;
+      renderNewsSection();
+    }
+
+    // =========================================================================
+    // 6. FACEBOOK-STYLE COMMENT ACTIONS
+    // =========================================================================
+    function toggleCommentBox(newsId) {
+      OPEN_COMMENT_BOXES.add(newsId);
+      renderNewsSection();
+      const inp = document.getElementById(`comment-input-${newsId}`);
+      if (inp) inp.focus();
+    }
+
+    function expandAllComments(newsId) {
+      EXPANDED_COMMENTS.add(newsId);
+      renderNewsSection();
+    }
+
+    function collapseComments(newsId) {
+      EXPANDED_COMMENTS.delete(newsId);
+      renderNewsSection();
+    }
+
+    function addComment(newsId) {
+      const inp = document.getElementById(`comment-input-${newsId}`);
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+
+      if (!COMMENTS_STORE[newsId]) COMMENTS_STORE[newsId] = [];
+      COMMENTS_STORE[newsId].push({
+        id: "cmt-" + Date.now(),
+        author: "Bạn (Reviewer)",
+        text: text,
+        time: "Vừa xong",
+        likes: 0,
+        liked: false,
+        replies: []
+      });
+      OPEN_COMMENT_BOXES.add(newsId);
+      saveCommentsStore();
+      renderNewsSection();
+    }
+
+    function toggleLikeComment(newsId, commentId) {
+      const list = COMMENTS_STORE[newsId] || [];
+      const c = list.find(x => x.id === commentId);
+      if (!c) return;
+      c.liked = !c.liked;
+      c.likes = Math.max(0, (c.likes || 0) + (c.liked ? 1 : -1));
+      saveCommentsStore();
+      renderNewsSection();
+    }
+
+    function focusReply(newsId, commentId, authorName) {
+      const row = document.getElementById(`reply-row-${newsId}-${commentId}`);
+      const inp = document.getElementById(`reply-input-${newsId}-${commentId}`);
+      if (row && inp) {
+        row.style.display = "flex";
+        inp.value = `@${authorName} `;
+        inp.focus();
+      }
+    }
+
+    function submitReply(newsId, commentId) {
+      const inp = document.getElementById(`reply-input-${newsId}-${commentId}`);
+      if (!inp || !inp.value.trim()) return;
+      const list = COMMENTS_STORE[newsId] || [];
+      const c = list.find(x => x.id === commentId);
+      if (!c) return;
+      if (!c.replies) c.replies = [];
+      c.replies.push({
+        id: "rep-" + Date.now(),
+        author: "Bạn (Reviewer)",
+        text: inp.value.trim(),
+        time: "Vừa xong"
+      });
+      saveCommentsStore();
+      renderNewsSection();
+    }
+
+    function deleteComment(newsId, commentId) {
+      if (!COMMENTS_STORE[newsId]) return;
+      COMMENTS_STORE[newsId] = COMMENTS_STORE[newsId].filter(x => x.id !== commentId);
+      saveCommentsStore();
+      renderNewsSection();
+    }
+
+    // =========================================================================
+    // 7. DRAWER, TABS, FX CALCULATOR & SHEET CONFIG MODAL
+    // =========================================================================
+    function switchTab(tabKey) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabKey);
+      });
+      document.querySelectorAll(".module-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `panel-${tabKey}`);
+      });
+    }
+
+    function handleGlobalSearch() {
+      resetHighlightAndRender();
+    }
+
+    function updateDrawerBadge() {
+      let total = 0;
+      Object.values(COMMENTS_STORE).forEach(arr => {
+        arr.forEach(c => { total += 1 + (c.replies ? c.replies.length : 0); });
+      });
+      document.getElementById("drawerCount").textContent = total;
+    }
+
+    function openDrawer() {
+      renderDrawerList();
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("commentDrawer").classList.add("open");
+    }
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("commentDrawer").classList.remove("open");
+    }
+
+    function renderDrawerList() {
+      const box = document.getElementById("drawerList");
+      const entries = [];
+      Object.entries(COMMENTS_STORE).forEach(([newsId, cmts]) => {
+        const newsObj = NEWS_ITEMS.find(n => n.id === newsId);
+        const title = newsObj ? newsObj.title : newsId;
+        cmts.forEach(c => entries.push({ newsId, title, ...c }));
+      });
+
+      if (!entries.length) {
+        box.innerHTML = `<p style="color:var(--slate-500);font-size:13px;">Chưa có bình luận nào. Nhấn nút <strong>Comment</strong> dưới mỗi bản tin để thảo luận.</p>`;
+        return;
+      }
+      box.innerHTML = entries.map(e => `
+        <div style="border:1px solid var(--slate-200);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--bg-page);">
+          <div style="font-size:11.5px;color:var(--red);font-weight:700;margin-bottom:3px;">${escapeHtml(e.title)}</div>
+          <div style="font-size:13px;color:var(--slate-800);margin-bottom:4px;"><strong>${escapeHtml(e.author)}:</strong> ${escapeHtml(e.text)}</div>
+          <a href="#news-${escapeHtml(e.newsId)}" onclick="switchTab('news');closeDrawer();" style="font-size:11.5px;color:var(--slate-600);">Đi tới bản tin →</a>
+        </div>
+      `).join("");
+    }
+
+    function copyCommentsJson() {
+      navigator.clipboard.writeText(JSON.stringify(COMMENTS_STORE, null, 2));
+      alert("Đã sao chép toàn bộ bình luận dưới dạng JSON.");
+    }
+
+    function downloadCommentsJson() {
+      const blob = new Blob([JSON.stringify(COMMENTS_STORE, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "fintech_hub_comments.json";
+      a.click();
+    }
+
+    function calcFx() {
+      const amt = parseFloat(document.getElementById("fxAmount").value) || 0;
+      const [rateStr, code] = document.getElementById("fxMarket").value.split("|");
+      const rate = parseFloat(rateStr);
+      const walletNet = amt * 0.992 * rate; // 0.8% total fee via wallet
+      const cashNet = amt * 0.965 * rate;   // 3.5% avg cash pickup fee
+      const diff = walletNet - cashNet;
+      document.getElementById("fxResultBox").innerHTML = `
+        <div style="font-size:13px;margin-bottom:4px;">Nhận thẳng vào <strong>Ví điện tử</strong> (phí ~0,8%): <strong style="color:var(--slate-900);">${walletNet.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</strong></div>
+        <div style="font-size:13px;margin-bottom:4px;">Nhận <strong>Tiền mặt tại quầy</strong> (phí ~3,5%): <span>${cashNet.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</span></div>
+        <div style="font-size:12.5px;color:var(--red);font-weight:700;">Tiết kiệm qua ví: +${diff.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</div>
+      `;
+    }
+
+    function openSheetConfigModal() {
+      document.getElementById("appsScriptUrlInput").value = localStorage.getItem(STORAGE_KEY_SCRIPT_URL) || "";
+      document.getElementById("sheetModal").classList.add("open");
+    }
+    function closeSheetConfigModal() {
+      document.getElementById("sheetModal").classList.remove("open");
+    }
+    function saveSheetConfig() {
+      const val = document.getElementById("appsScriptUrlInput").value.trim();
+      localStorage.setItem(STORAGE_KEY_SCRIPT_URL, val);
+      closeSheetConfigModal();
+      syncFromGoogleSheet(true);
+    }
+    function resetSheetConfig() {
+      localStorage.removeItem(STORAGE_KEY_SCRIPT_URL);
+      document.getElementById("appsScriptUrlInput").value = "";
+      closeSheetConfigModal();
+      syncFromGoogleSheet(true);
+    }
+
+    function submitQuickFeedback() {
+      const box = document.getElementById("feedbackInput");
+      if (!box.value.trim()) return;
+      if (!COMMENTS_STORE["SYSTEM_FEEDBACK"]) COMMENTS_STORE["SYSTEM_FEEDBACK"] = [];
+      COMMENTS_STORE["SYSTEM_FEEDBACK"].push({
+        id: "fb-" + Date.now(),
+        author: "Góp ý Hệ thống",
+        text: box.value.trim(),
+        time: "Vừa xong",
+        likes: 0,
+        liked: false,
+        replies: []
+      });
+      box.value = "";
+      saveCommentsStore();
+      alert("Đã ghi nhận góp ý của bạn vào ngăn kéo Ghi chú & Comment.");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    initDefaultDates();
+    updateDrawerBadge();
+    calcFx();
+    syncFromGoogleSheet(false);
+  </script>
+</body>
+</html>
