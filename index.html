@@ -134,6 +134,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
     .btn:hover {
@@ -251,6 +252,22 @@
     }
     .module-panel { display: none; }
     .module-panel.active { display: block; }
+
+    /* ================= EMBEDDED IFRAME ================= */
+    .embed-frame-wrap {
+      width: 100%;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .embed-frame {
+      width: 100%;
+      height: 82vh;
+      min-height: 700px;
+      border: 0;
+      display: block;
+    }
 
     /* ================= NEWS CONTROLS & EXECUTIVE HIGHLIGHT ================= */
     .filter-card {
@@ -965,51 +982,29 @@
       <div class="timeline-wrap" id="newsTimeline"></div>
     </section>
 
-    <!-- MODULE 2: TỶ GIÁ & QUY ĐỔI KIỀU HỐI -->
+    <!-- MODULE 2: TỶ GIÁ & QUY ĐỔI KIỀU HỐI (NHÚNG TRANG WEB TRỰC TIẾP) -->
     <section id="panel-fx" class="module-panel">
-      <div class="grid-2">
-        <div class="panel-card">
-          <h3>Bảng Tỷ giá Tham chiếu &amp; Hành lang Kiều hối</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Cặp tiền tệ / Thị trường</th>
-                <th>Tỷ giá tham chiếu</th>
-                <th>Biến động 7D</th>
-                <th>Kênh chi trả ưu tiên</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>USD / VND</strong> (Việt Nam)</td><td>25.420 ₫</td><td>+0,18%</td><td>Viettel Money / Chuyển khoản 24/7</td></tr>
-              <tr><td><strong>USD / MZN</strong> (Mozambique)</td><td>63,90 MT</td><td>+0,05%</td><td>e-Mola (METIX / PawaPay)</td></tr>
-              <tr><td><strong>USD / KHR</strong> (Campuchia)</td><td>4.065 ៛</td><td>-0,12%</td><td>eMoney / Bakong KHQR</td></tr>
-              <tr><td><strong>USD / TZS</strong> (Tanzania)</td><td>2.645 TSh</td><td>+0,31%</td><td>HaloPesa / TIPS</td></tr>
-              <tr><td><strong>USD / PEN</strong> (Peru)</td><td>3,76 S/</td><td>-0,08%</td><td>Bipay / Tapp (BCRP)</td></tr>
-              <tr><td><strong>USD / HTG</strong> (Haiti)</td><td>131,50 G</td><td>+0,42%</td><td>Natcash / NatTransfer</td></tr>
-            </tbody>
-          </table>
+      <div class="panel-card" style="padding:14px 16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">Tỷ giá &amp; Kiều hối</h3>
+            <span style="font-size:12px;color:var(--slate-500);">Hiển thị trực tiếp từ https://haoktqd.github.io/tygia/</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn" onclick="reloadFxFrame()">↻ Tải lại trang</button>
+            <a href="https://haoktqd.github.io/tygia/" target="_blank" rel="noopener" class="btn btn-dark">Mở tab mới ↗</a>
+          </div>
         </div>
 
-        <div class="panel-card">
-          <h3>Công cụ Ước tính Quy đổi &amp; Phí Kiều hối</h3>
-          <p style="font-size:13px;color:var(--slate-600);margin-top:0;">So sánh chi phí nhận kiều hối trực tiếp vào ví điện tử so với nhận tiền mặt tại quầy.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
-            <div>
-              <label style="font-size:12px;color:var(--slate-600);display:block;margin-bottom:4px;">Số tiền gửi (USD)</label>
-              <input type="number" id="fxAmount" value="300" min="1" oninput="calcFx()" style="width:100%;padding:8px;border:1px solid var(--slate-200);border-radius:8px;" />
-            </div>
-            <div>
-              <label style="font-size:12px;color:var(--slate-600);display:block;margin-bottom:4px;">Thị trường nhận</label>
-              <select id="fxMarket" onchange="calcFx()" style="width:100%;padding:8px;border:1px solid var(--slate-200);border-radius:8px;">
-                <option value="25420|VND">Việt Nam (VND)</option>
-                <option value="63.9|MZN">Mozambique (MZN)</option>
-                <option value="4065|KHR">Campuchia (KHR)</option>
-                <option value="3.76|PEN">Peru (PEN)</option>
-                <option value="131.5|HTG">Haiti (HTG)</option>
-              </select>
-            </div>
-          </div>
-          <div id="fxResultBox" style="background:var(--bg-page);border:1px solid var(--slate-200);border-radius:10px;padding:12px;"></div>
+        <div class="embed-frame-wrap">
+          <iframe
+            id="fxEmbedFrame"
+            class="embed-frame"
+            src="https://haoktqd.github.io/tygia/"
+            title="Tỷ giá & Kiều hối"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
       </div>
     </section>
@@ -1673,7 +1668,7 @@
     }
 
     // =========================================================================
-    // 7. DRAWER, TABS, FX CALCULATOR & SHEET CONFIG MODAL
+    // 7. DRAWER, TABS, FX IFRAME RELOAD & SHEET CONFIG MODAL
     // =========================================================================
     function switchTab(tabKey) {
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -1682,6 +1677,13 @@
       document.querySelectorAll(".module-panel").forEach(p => {
         p.classList.toggle("active", p.id === `panel-${tabKey}`);
       });
+    }
+
+    function reloadFxFrame() {
+      const frame = document.getElementById("fxEmbedFrame");
+      if (frame) {
+        frame.src = "https://haoktqd.github.io/tygia/";
+      }
     }
 
     function handleGlobalSearch() {
@@ -1739,20 +1741,6 @@
       a.href = URL.createObjectURL(blob);
       a.download = "fintech_hub_comments.json";
       a.click();
-    }
-
-    function calcFx() {
-      const amt = parseFloat(document.getElementById("fxAmount").value) || 0;
-      const [rateStr, code] = document.getElementById("fxMarket").value.split("|");
-      const rate = parseFloat(rateStr);
-      const walletNet = amt * 0.992 * rate;
-      const cashNet = amt * 0.965 * rate;
-      const diff = walletNet - cashNet;
-      document.getElementById("fxResultBox").innerHTML = `
-        <div style="font-size:13px;margin-bottom:4px;">Nhận thẳng vào <strong>Ví điện tử</strong> (phí ~0,8%): <strong style="color:var(--slate-900);">${walletNet.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</strong></div>
-        <div style="font-size:13px;margin-bottom:4px;">Nhận <strong>Tiền mặt tại quầy</strong> (phí ~3,5%): <span>${cashNet.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</span></div>
-        <div style="font-size:12.5px;color:var(--red);font-weight:700;">Tiết kiệm qua ví: +${diff.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</div>
-      `;
     }
 
     function openSheetConfigModal() {
@@ -1908,7 +1896,6 @@
     createStardust();
     initDefaultDates();
     updateDrawerBadge();
-    calcFx();
     syncFromGoogleSheet(false);
   </script>
 </body>
