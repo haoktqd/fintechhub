@@ -257,16 +257,36 @@
     .embed-frame-wrap {
       width: 100%;
       border: 1px solid var(--slate-200);
-      border-radius: 10px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
       background: #FFF;
+      box-shadow: var(--shadow-sm);
     }
     .embed-frame {
       width: 100%;
-      height: 82vh;
-      min-height: 700px;
+      height: 85vh;
+      min-height: 740px;
       border: 0;
       display: block;
+    }
+    #panel-fx {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+    #panel-fx .embed-frame-wrap {
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+    }
+    #panel-fx .embed-frame {
+      height: calc(100vh - 104px);
+      min-height: 620px;
+    }
+    @media (max-width: 780px) {
+      #panel-fx .embed-frame {
+        height: calc(100vh - 128px);
+        min-height: 520px;
+      }
     }
 
     /* ================= NEWS CONTROLS & EXECUTIVE HIGHLIGHT ================= */
@@ -925,12 +945,10 @@
 
     <nav class="tabs-bar">
       <div class="tabs-inner">
-        <button class="tab-btn active" data-tab="news" onclick="switchTab('news')">1. Tin tức Fintech</button>
-        <button class="tab-btn" data-tab="fx" onclick="switchTab('fx')">2. Tỷ giá &amp; Kiều hối</button>
-        <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">3. Chính sách Ví điện tử</button>
-        <button class="tab-btn" data-tab="bizmodel" onclick="switchTab('bizmodel')">4. Mô hình Kinh doanh</button>
-        <button class="tab-btn" data-tab="org" onclick="switchTab('org')">5. Mô hình Tổ chức</button>
-        <button class="tab-btn" data-tab="about" onclick="switchTab('about')">6. Giới thiệu</button>
+        <button class="tab-btn" data-tab="news" onclick="switchTab('news')">1. Tin tức</button>
+        <button class="tab-btn active" data-tab="fx" onclick="switchTab('fx')">2. Tỷ giá</button>
+        <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">3. Hồ sơ fintech</button>
+        <button class="tab-btn" data-tab="about" onclick="switchTab('about')">4. Hướng dẫn</button>
       </div>
     </nav>
   </header>
@@ -938,8 +956,8 @@
   <!-- ================= MAIN CONTENT ================= -->
   <main class="container">
 
-    <!-- MODULE 1: TIN TỨC FINTECH (GOOGLE SHEET SYNC + TIMELINE + FB COMMENTS) -->
-    <section id="panel-news" class="module-panel active">
+    <!-- MODULE 1: TIN TỨC (GOOGLE SHEET SYNC + TIMELINE + FB COMMENTS) -->
+    <section id="panel-news" class="module-panel">
       <div class="filter-card">
         <div class="filter-row">
           <div class="preset-group">
@@ -982,34 +1000,21 @@
       <div class="timeline-wrap" id="newsTimeline"></div>
     </section>
 
-    <!-- MODULE 2: TỶ GIÁ & QUY ĐỔI KIỀU HỐI (NHÚNG TRANG WEB TRỰC TIẾP) -->
-    <section id="panel-fx" class="module-panel">
-      <div class="panel-card" style="padding:14px 16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div>
-            <h3 style="margin:0;">Tỷ giá &amp; Kiều hối</h3>
-            <span style="font-size:12px;color:var(--slate-500);">Hiển thị trực tiếp từ https://haoktqd.github.io/tygia/</span>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="btn" onclick="reloadFxFrame()">↻ Tải lại trang</button>
-            <a href="https://haoktqd.github.io/tygia/" target="_blank" rel="noopener" class="btn btn-dark">Mở tab mới ↗</a>
-          </div>
-        </div>
-
-        <div class="embed-frame-wrap">
-          <iframe
-            id="fxEmbedFrame"
-            class="embed-frame"
-            src="https://haoktqd.github.io/tygia/"
-            title="Tỷ giá & Kiều hối"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+    <!-- MODULE 2: TỶ GIÁ & QUY ĐỔI KIỀU HỐI -->
+    <section id="panel-fx" class="module-panel active">
+      <div class="embed-frame-wrap">
+        <iframe
+          id="fxEmbedFrame"
+          class="embed-frame"
+          src="https://haoktqd.github.io/tygia/"
+          title="Tỷ giá & Kiều hối"
+          loading="eager"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
     </section>
 
-    <!-- MODULE 3: CHÍNH SÁCH VÍ ĐIỆN TỬ -->
+    <!-- MODULE 3: HỒ SƠ FINTECH -->
     <section id="panel-policy" class="module-panel">
       <div class="grid-3">
         <div class="panel-card">
@@ -1027,61 +1032,7 @@
       </div>
     </section>
 
-    <!-- MODULE 4: MÔ HÌNH KINH DOANH -->
-    <section id="panel-bizmodel" class="module-panel">
-      <div class="panel-card">
-        <h3>Chuyển dịch Cơ cấu Doanh thu Ví Điện tử (2024 → 2030)</h3>
-        <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#F8FAFC;border-radius:10px;border:1px solid #E2E8F0;">
-          <rect x="24" y="24" width="230" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-          <text x="139" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Giai đoạn 1: Nạp / Rút &amp; P2P</text>
-          <text x="139" y="74" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Phí rút tiền mặt đại lý (Cash-out)</text>
-          <text x="139" y="94" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Bán thẻ cào / Data viễn thông</text>
-          <text x="139" y="114" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#64748B">• Biên lợi nhuận giảm dần do liên thông</text>
-
-          <path d="M266 95h44" stroke="rgb(238,0,51)" stroke-width="2.5"/>
-          <polygon points="316,95 307,89 307,101" fill="rgb(238,0,51)"/>
-
-          <rect x="324" y="24" width="230" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-          <text x="439" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A">Giai đoạn 2: Merchant &amp; Kiều hối</text>
-          <text x="439" y="74" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Mạng lưới QR tiểu thương (Bodega)</text>
-          <text x="439" y="94" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Kiều hối nhận thẳng vào ví (FX spread)</text>
-          <text x="439" y="114" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">• Chi trả hộ Chính phủ &amp; Doanh nghiệp</text>
-
-          <path d="M566 95h44" stroke="rgb(238,0,51)" stroke-width="2.5"/>
-          <polygon points="616,95 607,89 607,101" fill="rgb(238,0,51)"/>
-
-          <rect x="624" y="24" width="172" height="142" rx="10" fill="#0F172A"/>
-          <text x="710" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Giai đoạn 3: Tài chính số</text>
-          <text x="710" y="74" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#CBD5E1">• Tín dụng vi mô / BNPL</text>
-          <text x="710" y="94" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#CBD5E1">• Bảo hiểm vi mô &amp; Tiết kiệm</text>
-          <text x="710" y="114" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#FF809B">• Biên EBITDA 45–51%</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- MODULE 5: MÔ HÌNH TỔ CHỨC -->
-    <section id="panel-org" class="module-panel">
-      <div class="panel-card">
-        <h3>Mô hình Tổ chức Product-Led Pods &amp; Quản trị Rủi ro</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Khối / Pod Chức năng</th>
-              <th>Trọng tâm Vận hành</th>
-              <th>Chỉ số Đo lường Chính (KPI)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Pod Thanh toán &amp; Merchant</strong></td><td>Mở rộng điểm chấp nhận QR/USSD, kết nối chuyển mạch quốc gia</td><td>Số điểm chấp nhận có giao dịch; Tỷ trọng thanh toán / tổng GD</td></tr>
-            <tr><td><strong>Pod Kiều hối &amp; Xuyên biên giới</strong></td><td>Hợp tác MTO quốc tế, tối ưu thanh khoản FX và hành lang nội bộ</td><td>Giá trị kiều hối nhận vào ví; Tỷ lệ giữ tiền trong ví</td></tr>
-            <tr><td><strong>Pod Tài chính số (Tín dụng &amp; Bảo hiểm)</strong></td><td>Chấm điểm tín dụng từ dữ liệu thuê bao viễn thông, hợp tác ngân hàng</td><td>Dư nợ giải ngân qua ví; Tỷ lệ nợ quá hạn (NPL &lt; 3%)</td></tr>
-            <tr><td><strong>Khối An ninh mạng, Tuân thủ &amp; Rủi ro</strong></td><td>Giám sát giao dịch 24/7, khóa ví sau đổi SIM, đối soát tài khoản đảm bảo</td><td>Thời gian cảnh báo sự cố (&lt; 60 phút); 0 sự cố gián đoạn &gt; 10 phút</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- MODULE 6: GIỚI THIỆU -->
+    <!-- MODULE 4: HƯỚNG DẪN -->
     <section id="panel-about" class="module-panel">
       <div class="panel-card">
         <h3>Module 1: KNOWLEDGE ARCHITECTURE (Kiến trúc Dữ liệu &amp; Đồng bộ GitHub ↔ Google Sheets)</h3>
@@ -1668,7 +1619,7 @@
     }
 
     // =========================================================================
-    // 7. DRAWER, TABS, FX IFRAME RELOAD & SHEET CONFIG MODAL
+    // 7. DRAWER, TABS & SHEET CONFIG MODAL
     // =========================================================================
     function switchTab(tabKey) {
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -1677,13 +1628,6 @@
       document.querySelectorAll(".module-panel").forEach(p => {
         p.classList.toggle("active", p.id === `panel-${tabKey}`);
       });
-    }
-
-    function reloadFxFrame() {
-      const frame = document.getElementById("fxEmbedFrame");
-      if (frame) {
-        frame.src = "https://haoktqd.github.io/tygia/";
-      }
     }
 
     function handleGlobalSearch() {
