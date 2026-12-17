@@ -1888,7 +1888,7 @@
 
       for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement("span");
-        particle.className = `stardust${i < 2 ? " is-red" : ""}`;
+        particle.className = `stardust${i < 6 ? " is-red" : ""}`;
         particle.style.setProperty("--x", `${Math.random() * 100}%`);
         particle.style.setProperty("--size", `${2 + Math.random() * 3}px`);
         particle.style.setProperty("--duration", `${10 + Math.random() * 12}s`);
