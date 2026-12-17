@@ -667,7 +667,6 @@
     }
     tr:nth-child(even) td { background: var(--bg-page); }
 
-
     /* ================= REPORT DETAIL POPUP MODAL ================= */
     .report-modal-backdrop {
       position: fixed;
@@ -1118,7 +1117,6 @@
     <div>Tự động đồng bộ từ Google Sheets (<code>fintech_news</code>) • Triển khai tĩnh trên GitHub Pages</div>
   </footer>
 
-
   <!-- ================= REPORT DETAIL POPUP MODAL ================= -->
   <div class="report-modal-backdrop" id="reportDetailBackdrop" onclick="handleReportBackdropClick(event)">
     <div class="report-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reportDetailTitle">
@@ -1173,7 +1171,7 @@
     const STORAGE_KEY_COMMENTS = "fintech_hub_comments_v2";
     const STORAGE_KEY_SCRIPT_URL = "fintech_hub_apps_script_url";
 
-    // Fallback data matching the exact 8 rows in fintech_news in case browser blocks offline/sandbox network
+    // Fallback data matching the exact rows in fintech_news in case browser blocks offline/sandbox network
     const FALLBACK_NEWS = [
       {
         id: "FIN-2026-015",
@@ -1332,7 +1330,6 @@
     function normalizeDateStr(val) {
       if (!val) return "";
       const s = String(val).trim();
-      // Handle Google gviz Date(YYYY,M,D) format
       const gvizMatch = s.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})\)/);
       if (gvizMatch) {
         const y = gvizMatch[1];
@@ -1346,7 +1343,6 @@
       return s;
     }
 
-    // Parse Google Visualization JSONP/JSON response (works cleanly on GitHub Pages for public/link-shared Sheets)
     async function fetchViaGviz(sheetId, sheetName, gid) {
       const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&gid=${gid}`;
       const res = await fetch(url);
@@ -1357,7 +1353,6 @@
       const cols = (parsed.table.cols || []).map(c => (c.label || c.id || "").trim());
       const rows = parsed.table.rows || [];
 
-      // If headers are in row 0 instead of col labels, handle gracefully
       let headerNames = cols;
       let dataRows = rows;
       if (!headerNames.includes("title") && rows.length > 0) {
@@ -1531,14 +1526,12 @@
         ? `Khoảng thời gian: ${start || "Đầu kỳ"} → ${end || "Hiện tại"}`
         : "Hiển thị toàn bộ kho lưu trữ";
 
-      // Category breakdown chips
       const catCounts = {};
       filtered.forEach(i => { catCounts[i.category] = (catCounts[i.category] || 0) + 1; });
       document.getElementById("hlCategoryChips").innerHTML = Object.entries(catCounts)
         .map(([k, v]) => `<span class="stat-chip"><strong>${escapeHtml(k)}:</strong> ${v} tin</span>`)
         .join("");
 
-      // Paginate ALL matched items in Executive Highlight
       const totalPages = Math.max(1, Math.ceil(filtered.length / HL_PAGE_SIZE));
       if (HL_PAGE > totalPages) HL_PAGE = totalPages;
       const sliceStart = (HL_PAGE - 1) * HL_PAGE_SIZE;
@@ -1560,7 +1553,6 @@
         `).join("");
       }
 
-      // Render pagination controls
       const pagEl = document.getElementById("hlPagination");
       if (filtered.length <= HL_PAGE_SIZE) {
         pagEl.innerHTML = `<span>Trang 1 / 1 • Tổng ${filtered.length} tin</span>`;
@@ -1573,7 +1565,6 @@
         pagEl.innerHTML = `<span>Trang ${HL_PAGE} / ${totalPages} • Tổng ${filtered.length} tin</span><div class="page-btns">${btns}</div>`;
       }
 
-      // Render Vertical Timeline
       const timelineEl = document.getElementById("newsTimeline");
       if (!filtered.length) {
         timelineEl.innerHTML = `<div class="panel-card"><p style="margin:0;color:var(--slate-600);">Không tìm thấy bản tin phù hợp. Hãy thử mở rộng khoảng ngày hoặc chọn <strong>Toàn bộ lưu trữ</strong>.</p></div>`;
@@ -1848,8 +1839,8 @@
       const amt = parseFloat(document.getElementById("fxAmount").value) || 0;
       const [rateStr, code] = document.getElementById("fxMarket").value.split("|");
       const rate = parseFloat(rateStr);
-      const walletNet = amt * 0.992 * rate; // 0.8% total fee via wallet
-      const cashNet = amt * 0.965 * rate;   // 3.5% avg cash pickup fee
+      const walletNet = amt * 0.992 * rate;
+      const cashNet = amt * 0.965 * rate;
       const diff = walletNet - cashNet;
       document.getElementById("fxResultBox").innerHTML = `
         <div style="font-size:13px;margin-bottom:4px;">Nhận thẳng vào <strong>Ví điện tử</strong> (phí ~0,8%): <strong style="color:var(--slate-900);">${walletNet.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} ${code}</strong></div>
@@ -1903,7 +1894,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
 
     // =========================================================================
     // 8. REPORT DETAIL POPUP MODAL (LARGE CONTENT + LARGE ILLUSTRATION)
