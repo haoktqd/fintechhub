@@ -1053,7 +1053,7 @@
       </div>
     </section>
 
-    <!-- MODULE 6: GIỚI THIỆU (KNOWLEDGE ARCHITECTURE + HƯỚNG DẪN + GÓP Ý + LIÊN HỆ) -->
+    <!-- MODULE 6: GIỚI THIỆU -->
     <section id="panel-about" class="module-panel">
       <div class="panel-card">
         <h3>Module 1: KNOWLEDGE ARCHITECTURE (Kiến trúc Dữ liệu &amp; Đồng bộ GitHub ↔ Google Sheets)</h3>
@@ -1163,7 +1163,7 @@
 
   <script>
     // =========================================================================
-    // 1. GOOGLE SHEET CONNECTION CONFIG (GITHUB PAGES READY)
+    // 1. GOOGLE SHEET CONNECTION CONFIG (CHỈ LẤY TỪ GOOGLE SHEET)
     // =========================================================================
     const DEFAULT_SHEET_ID = "1VHwTziptB6BSAihST6BMp_81HbhwSBHzEbJu4aFVyp8";
     const DEFAULT_SHEET_NAME = "fintech_news";
@@ -1171,144 +1171,18 @@
     const STORAGE_KEY_COMMENTS = "fintech_hub_comments_v2";
     const STORAGE_KEY_SCRIPT_URL = "fintech_hub_apps_script_url";
 
-    // Fallback data matching the exact rows in fintech_news in case browser blocks offline/sandbox network
-    const FALLBACK_NEWS = [
-      {
-        id: "FIN-2026-015",
-        published_date: "2026-12-14",
-        title: "Ngân hàng Trung ương Philippines lấy ý kiến quy định mở khởi tạo thanh toán (Open Payment Initiation)",
-        category: "Hạ tầng & Pháp lý",
-        region_market: "Philippines",
-        priority: "High",
-        highlight_summary: "BSP đề xuất cho phép bên thứ ba được cấp phép khởi tạo thanh toán trực tiếp từ tài khoản ngân hàng hoặc ví điện tử khi khách hàng đồng ý.",
-        body: "Ngân hàng Trung ương Philippines (BSP) đang hoàn tất lấy ý kiến dự thảo thông tư cho phép các tổ chức cung cấp dịch vụ khởi tạo thanh toán (vốn tối thiểu 5 triệu peso) kết nối trực tiếp vào tài khoản ngân hàng và ví điện tử. Động thái này thúc đẩy cạnh tranh mở tương tự mô hình UPI và Tapp.",
-        source_name: "Fintech News Philippines",
-        source_url: "https://fintechnews.ph",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="20" y="22" width="84" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="62" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">BANK / WALLET</text><text x="62" y="68" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#64748B">User Consent</text><path d="M112 55h96" stroke="rgb(238,0,51)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="212,55 204,50 204,60" fill="rgb(238,0,51)"/><rect x="132" y="34" width="56" height="16" rx="4" fill="rgba(238,0,51,0.1)"/><text x="160" y="45" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" fill="rgb(238,0,51)">OPEN API</text><rect x="218" y="22" width="82" height="66" rx="8" fill="#0F172A"/><text x="259" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">INITIATOR</text><text x="259" y="68" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94A3B8">Instant Pay</text></svg>'
-      },
-      {
-        id: "FIN-2026-014",
-        published_date: "2026-12-10",
-        title: "Airtel Money tăng tốc dịch vụ cảnh báo cuộc gọi rác bằng AI và mở rộng định giá 7 tỷ USD sau IPO",
-        category: "Ví Nhà mạng",
-        region_market: "Châu Phi",
-        priority: "Normal",
-        highlight_summary: "Airtel Money đạt 54,1 triệu khách hàng (41% thuê bao Airtel dùng ví), biên EBITDA 50,8% và triển khai lớp AI cảnh báo lừa đảo viễn thông.",
-        body: "Sau thương vụ niêm yết tại London với định giá khoảng 7 tỷ USD, Airtel Money tiếp tục khai thác lợi thế dữ liệu nhà mạng với ARPU 2,30 USD/tháng và triển khai công cụ cảnh báo cuộc gọi lừa đảo theo thời gian thực tại Malawi nhằm bảo vệ giao dịch ví.",
-        source_name: "The Paypers",
-        source_url: "https://thepaypers.com",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="24" y="72" width="44" height="20" rx="4" fill="#CBD5E1"/><rect x="82" y="56" width="44" height="36" rx="4" fill="#64748B"/><rect x="140" y="38" width="44" height="54" rx="4" fill="#0F172A"/><rect x="198" y="22" width="44" height="70" rx="4" fill="rgb(238,0,51)"/><text x="220" y="16" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="rgb(238,0,51)">50.8%</text><text x="275" y="48" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0F172A">$7B</text><text x="275" y="64" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#64748B">Valuation</text></svg>'
-      },
-      {
-        id: "FIN-2026-013",
-        published_date: "2026-12-07",
-        title: "Thủ đoạn chiếm quyền SIM và giả mạo sinh trắc học AI chiếm đoạt hơn 23 tỷ đồng",
-        category: "An ninh mạng",
-        region_market: "Việt Nam",
-        priority: "Alert",
-        highlight_summary: "Cảnh báo đổi SIM trái phép kết hợp deepfake vượt xác thực sinh trắc học; củng cố yêu cầu khóa ví 24–48h sau đổi SIM.",
-        body: "Cơ quan chức năng cảnh báo thủ đoạn cấu kết đổi SIM trái phép và dùng camera ảo deepfake vượt qua bước xác thực khuôn mặt để chiếm đoạt tài sản. Các ví điện tử cần áp dụng quy tắc khóa giao dịch rủi ro sau đổi SIM và cảnh báo sớm.",
-        source_name: "Báo Giáo dục & Thời đại",
-        source_url: "https://giaoducthoidai.vn/thu-doan-tinh-vi-chiem-quyen-sim-be-khoa-sinh-trac-hoc-chiem-doat-tai-san-post802157.html",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><path d="M75 20 L110 34 V60 C110 80 75 94 75 94 C75 94 40 80 40 60 V34 Z" fill="#0F172A"/><path d="M64 56 L72 64 L88 46" fill="none" stroke="rgb(238,0,51)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="135" y="26" width="160" height="24" rx="5" fill="rgba(238,0,51,0.1)"/><text x="145" y="42" font-family="sans-serif" font-size="10" font-weight="700" fill="rgb(238,0,51)">ALERT: SIM SWAP + AI FACE</text><rect x="135" y="58" width="160" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/><text x="145" y="74" font-family="sans-serif" font-size="10" font-weight="600" fill="#334155">Rule: Lock Wallet 24-48h</text></svg>'
-      },
-      {
-        id: "FIN-2026-012",
-        published_date: "2026-12-02",
-        title: "GCash ra mắt ví du lịch tạm GTourist cho 110 quốc tịch và thử nghiệm No Signal Pay",
-        category: "GCash",
-        region_market: "Philippines",
-        priority: "High",
-        highlight_summary: "GTourist mở rộng 110 quốc tịch quét QR tại 2,5 triệu điểm; No Signal Pay thử nghiệm NFC không cần mạng trên Android.",
-        body: "Ví tạm GTourist thời hạn 30 ngày cho phép khách quốc tế đăng ký bằng hộ chiếu và liên kết thẻ Visa/Mastercard để quét tại hơn 2,5 triệu điểm QR Ph. Song song, GCash thử nghiệm No Signal Pay thanh toán chạm NFC không cần kết nối internet trên Android.",
-        source_name: "PR Newswire",
-        source_url: "https://www.gcash.com/promos",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="22" y="20" width="125" height="70" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="52" cy="55" r="16" fill="rgba(238,0,51,0.1)"/><text x="52" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="800" fill="rgb(238,0,51)">QR</text><text x="80" y="48" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">GTourist</text><text x="80" y="64" font-family="sans-serif" font-size="9" fill="#64748B">110 Quốc tịch</text><rect x="170" y="20" width="128" height="70" rx="8" fill="#0F172A"/><circle cx="202" cy="55" r="16" fill="rgba(238,0,51,0.25)"/><text x="202" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">NFC</text><text x="228" y="48" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Offline Pay</text><text x="228" y="64" font-family="sans-serif" font-size="9" fill="#94A3B8">No Signal</text></svg>'
-      },
-      {
-        id: "FIN-2026-011",
-        published_date: "2026-11-28",
-        title: "Ngân hàng Trung ương Mozambique công bố ví điện tử chiếm 53,48% thanh toán điện tử toàn quốc",
-        category: "Hạ tầng & Pháp lý",
-        region_market: "Mozambique",
-        priority: "High",
-        highlight_summary: "Ví điện tử đạt 512.149 đại lý, vượt xa máy POS; BdM yêu cầu nâng chuẩn an ninh mạng ví tiệm cận ngân hàng theo Luật 15/2026.",
-        body: "Bản tin Ổn định tài chính tháng 11/2026 của Ngân hàng Trung ương Mozambique (BdM) ghi nhận các tổ chức tiền điện tử chiếm 53,48% giao dịch thanh toán điện tử với hơn nửa triệu đại lý, đồng thời siết quy định an toàn vận hành theo Luật 15/2026.",
-        source_name: "Diário Económico",
-        source_url: "https://www.bancomoc.mz",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><circle cx="80" cy="55" r="34" fill="none" stroke="#CBD5E1" stroke-width="10"/><circle cx="80" cy="55" r="34" fill="none" stroke="rgb(238,0,51)" stroke-width="10" stroke-dasharray="114 214" transform="rotate(-90 80 55)"/><text x="80" y="59" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0F172A">53.5%</text><text x="135" y="44" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">Thị phần Ví Điện Tử</text><text x="135" y="62" font-family="sans-serif" font-size="10" fill="#475569">512,149 Đại lý vs 36,271 POS</text><text x="135" y="78" font-family="sans-serif" font-size="10" font-weight="600" fill="rgb(238,0,51)">Hệ thống METIX tức thời</text></svg>'
-      },
-      {
-        id: "FIN-2026-010",
-        published_date: "2026-11-26",
-        title: "MTN MoMo nộp hồ sơ xin giấy phép ngân hàng tại Nigeria và mở rộng tài chính ở Ghana, Rwanda",
-        category: "Ví Nhà mạng",
-        region_market: "Châu Phi",
-        priority: "Normal",
-        highlight_summary: "MTN MoMo đạt 70 triệu người dùng hoạt động tháng, giá trị giao dịch vượt 500 tỷ USD trong 9 tháng đầu năm 2026.",
-        body: "Sau khi đạt quy mô 70 triệu MAU, MTN MoMo chính thức nộp hồ sơ xin giấy phép ngân hàng khu vực tại Nigeria và giấy phép dịch vụ tài chính tại Ghana, Rwanda nhằm mở rộng mảng huy động tiền gửi và tín dụng số.",
-        source_name: "TechTrends Kenya",
-        source_url: "https://techtrendske.co.ke",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="24" y="25" width="110" height="60" rx="8" fill="#0F172A"/><text x="79" y="52" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">70M MAU</text><text x="79" y="70" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#94A3B8">&gt;$500B Volume</text><path d="M144 55h34" stroke="rgb(238,0,51)" stroke-width="2.5"/><polygon points="184,55 176,50 176,60" fill="rgb(238,0,51)"/><rect x="192" y="25" width="104" height="60" rx="8" fill="#FFFFFF" stroke="rgb(238,0,51)" stroke-width="1.5"/><text x="244" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="rgb(238,0,51)">BANK LICENSE</text><text x="244" y="70" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#334155">NG • GH • RW</text></svg>'
-      },
-      {
-        id: "FIN-2026-009",
-        published_date: "2026-11-25",
-        title: "Ant International và BNY ký MoU về ngoại hối 24/7 và tiền gửi mã hóa xuyên biên giới",
-        category: "Ant / Alipay",
-        region_market: "Global",
-        priority: "High",
-        highlight_summary: "Hợp tác thúc đẩy thanh khoản ngoại hối 24/7, quản lý ngân quỹ thời gian thực và tiền gửi mã hóa cho mạng lưới Alipay+.",
-        body: "Ant International ký biên bản ghi nhớ với ngân hàng BNY nhằm phát triển hạ tầng chuyển đổi ngoại hối 24/7 và tiền gửi mã hóa, giúp tối ưu thanh khoản xuyên biên giới ngoài giờ giao dịch ngân hàng truyền thống.",
-        source_name: "The Paypers",
-        source_url: "https://thepaypers.com",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="20" y="28" width="82" height="54" rx="8" fill="#0F172A"/><text x="61" y="59" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">ALIPAY+</text><circle cx="160" cy="55" r="24" fill="rgba(238,0,51,0.1)" stroke="rgb(238,0,51)" stroke-width="1.5"/><text x="160" y="53" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="rgb(238,0,51)">24/7 FX</text><text x="160" y="65" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0F172A">Tokenized</text><line x1="102" y1="55" x2="136" y2="55" stroke="#64748B" stroke-width="1.5"/><line x1="184" y1="55" x2="218" y2="55" stroke="#64748B" stroke-width="1.5"/><rect x="218" y="28" width="82" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="259" y="59" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">BNY BANK</text></svg>'
-      },
-      {
-        id: "FIN-2026-008",
-        published_date: "2026-11-23",
-        title: "Ngân hàng Trung ương Peru chuẩn bị thí điểm nền tảng thanh toán mở Tapp từ 23/12/2026",
-        category: "Hạ tầng & Pháp lý",
-        region_market: "Peru",
-        priority: "High",
-        highlight_summary: "NHTW Peru (BCRP) vận hành nền tảng mở Tapp thay thế thế độc quyền CCE của ngân hàng, mở cửa cho các ví fintech như Bipay.",
-        body: "Khác với hệ thống bù trừ CCE khép kín do ngân hàng chi phối trước đây, nền tảng bán lẻ tức thời Tapp do chính BCRP sở hữu và ban hành luật chơi cho phép fintech khởi tạo thanh toán trực tiếp từ tài khoản ngân hàng khác.",
-        source_name: "Gestión",
-        source_url: "https://gestion.pe",
-        status: "Published",
-        svg_code: '<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="110" rx="8" fill="#F8FAFC"/><rect x="20" y="22" width="115" height="66" rx="8" fill="#E2E8F0"/><text x="77" y="48" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#475569">Trước: CCE Khép kín</text><text x="77" y="65" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#64748B">Ngân hàng chi phối</text><path d="M145 55h28" stroke="rgb(238,0,51)" stroke-width="2.5"/><polygon points="179,55 171,50 171,60" fill="rgb(238,0,51)"/><rect x="186" y="22" width="114" height="66" rx="8" fill="#0F172A"/><text x="243" y="48" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">Tapp (BCRP Mở)</text><text x="243" y="65" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#FF809B">23/12/2026 • Fintech</text></svg>'
-      }
-    ];
-
     let NEWS_ITEMS = [];
     let HL_PAGE = 1;
     const HL_PAGE_SIZE = 4;
     const EXPANDED_COMMENTS = new Set();
     const OPEN_COMMENT_BOXES = new Set();
 
-    // Seed sample comments so Facebook-style comment thread + "Xem thêm" is immediately demonstrable
-    const DEFAULT_COMMENTS = {
-      "FIN-2026-015": [
-        { id: "c1", author: "Minh Quân", text: "Mô hình Open Payment Initiation này rất sát với hướng BCRP triển khai Tapp tại Peru.", time: "2 giờ trước", likes: 3, liked: false, replies: [] },
-        { id: "c2", author: "Lan Anh", text: "Vốn tối thiểu 5 triệu peso (~88.000 USD) là ngưỡng khá mở cho fintech trung bình.", time: "1 giờ trước", likes: 2, liked: false, replies: [] },
-        { id: "c3", author: "Hoàng Nam", text: "Cần đối chiếu thêm quy định chia sẻ phí giữa ngân hàng giữ tài khoản và bên khởi tạo.", time: "45 phút trước", likes: 1, liked: false, replies: [] },
-        { id: "c4", author: "Thu Hà", text: "Đã lưu vào nhóm Chính sách Ví điện tử để theo dõi lộ trình quý I/2027.", time: "15 phút trước", likes: 1, liked: false, replies: [] }
-      ]
-    };
-
     function loadCommentsStore() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_COMMENTS);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
+      return {};
     }
     let COMMENTS_STORE = loadCommentsStore();
 
@@ -1318,7 +1192,7 @@
     }
 
     // =========================================================================
-    // 2. GOOGLE SHEET FETCHERS (APPS SCRIPT JSON OR GOOGLE GVIZ / CSV)
+    // 2. GOOGLE SHEET FETCHERS (APPS SCRIPT JSON HOẶC GOOGLE GVIZ)
     // =========================================================================
     function setSyncStatus(state, text) {
       const dot = document.getElementById("syncDot");
@@ -1394,15 +1268,15 @@
           .filter(item => String(item.status || "Published").trim().toLowerCase() === "published" && item.title)
           .sort((a, b) => String(b.published_date).localeCompare(String(a.published_date)));
 
+        NEWS_ITEMS = cleaned;
         if (cleaned.length > 0) {
-          NEWS_ITEMS = cleaned;
           setSyncStatus("", `Đã đồng bộ (${NEWS_ITEMS.length} tin)`);
         } else {
-          throw new Error("Empty sheet");
+          setSyncStatus("fallback", "Sheet chưa có dòng Published");
         }
       } catch (err) {
-        NEWS_ITEMS = [...FALLBACK_NEWS].sort((a, b) => b.published_date.localeCompare(a.published_date));
-        setSyncStatus("fallback", manual ? "Dùng dữ liệu đệm (Kiểm tra quyền Sheet)" : `Dữ liệu mẫu (${NEWS_ITEMS.length} tin)`);
+        NEWS_ITEMS = [];
+        setSyncStatus("fallback", "Lỗi kết nối Google Sheet (Kiểm tra quyền chia sẻ)");
       }
 
       populateCategoryFilter();
@@ -1514,7 +1388,7 @@
     }
 
     // =========================================================================
-    // 5. RENDER EXECUTIVE HIGHLIGHT (PAGINATED) + VERTICAL TIMELINE + FB COMMENTS
+    // 5. RENDER EXECUTIVE HIGHLIGHT + VERTICAL TIMELINE + FB COMMENTS
     // =========================================================================
     function renderNewsSection() {
       const filtered = getFilteredNews();
@@ -1539,7 +1413,7 @@
 
       const hlListEl = document.getElementById("hlList");
       if (!filtered.length) {
-        hlListEl.innerHTML = `<li class="highlight-item"><p>Không có bản tin nào trong khoảng thời gian hoặc bộ lọc đã chọn.</p></li>`;
+        hlListEl.innerHTML = `<li class="highlight-item"><p>Không có dữ liệu từ Google Sheet trong khoảng thời gian hoặc bộ lọc đã chọn.</p></li>`;
       } else {
         hlListEl.innerHTML = pageItems.map(item => `
           <li class="highlight-item">
@@ -1567,7 +1441,7 @@
 
       const timelineEl = document.getElementById("newsTimeline");
       if (!filtered.length) {
-        timelineEl.innerHTML = `<div class="panel-card"><p style="margin:0;color:var(--slate-600);">Không tìm thấy bản tin phù hợp. Hãy thử mở rộng khoảng ngày hoặc chọn <strong>Toàn bộ lưu trữ</strong>.</p></div>`;
+        timelineEl.innerHTML = `<div class="panel-card"><p style="margin:0;color:var(--slate-600);">Không có bản tin nào từ Google Sheet phù hợp bộ lọc hiện tại. Hãy kiểm tra lại quyền chia sẻ của Google Sheet hoặc nhấn <strong>↻ Làm mới Sheet</strong>.</p></div>`;
         return;
       }
 
@@ -1615,7 +1489,6 @@
               </div>
             </div>
 
-            <!-- FACEBOOK-STYLE INLINE COMMENTS (MAX 3 BY DEFAULT) -->
             <div class="fb-comments ${isBoxOpen ? "open" : ""}" id="comments-box-${escapeHtml(item.id)}">
               ${visibleComments.map(c => `
                 <div class="fb-comment-item">
@@ -1896,10 +1769,10 @@
     }
 
     // =========================================================================
-    // 8. REPORT DETAIL POPUP MODAL (LARGE CONTENT + LARGE ILLUSTRATION)
+    // 8. REPORT DETAIL POPUP MODAL
     // =========================================================================
     function openReportDetailModal(newsId) {
-      const item = NEWS_ITEMS.find(n => String(n.id) === String(newsId)) || FALLBACK_NEWS.find(n => String(n.id) === String(newsId));
+      const item = NEWS_ITEMS.find(n => String(n.id) === String(newsId));
       if (!item) return;
 
       const isAlert = String(item.priority || "").toLowerCase() === "alert";
