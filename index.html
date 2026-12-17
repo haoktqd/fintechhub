@@ -219,6 +219,35 @@
       max-width: 1240px;
       margin: 22px auto 48px;
       padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .stardust-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .stardust {
+      position: absolute;
+      bottom: -12px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #AEB8C5;
+      opacity: 0.2;
+      animation: stardust-rise var(--duration) linear var(--delay) infinite;
+      will-change: transform;
+    }
+    .stardust.is-red { background: rgb(238, 0, 51); }
+    @keyframes stardust-rise {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(var(--drift), -110vh, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stardust-layer { display: none; }
     }
     .module-panel { display: none; }
     .module-panel.active { display: block; }
@@ -836,6 +865,8 @@
       padding: 18px 20px 0;
       border-top: 1px solid var(--slate-200);
       display: flex;
+      position: relative;
+      z-index: 1;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
@@ -845,6 +876,8 @@
   </style>
 </head>
 <body>
+
+  <div class="stardust-layer" id="stardustLayer" aria-hidden="true"></div>
 
   <!-- ================= HEADER ================= -->
   <header class="topbar">
@@ -1849,6 +1882,22 @@
       }
     }
 
+    function createStardust() {
+      const layer = document.getElementById("stardustLayer");
+      const particleCount = 40;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement("span");
+        particle.className = `stardust${i < 2 ? " is-red" : ""}`;
+        particle.style.setProperty("--x", `${Math.random() * 100}%`);
+        particle.style.setProperty("--size", `${2 + Math.random() * 3}px`);
+        particle.style.setProperty("--duration", `${10 + Math.random() * 12}s`);
+        particle.style.setProperty("--delay", `${-Math.random() * 22}s`);
+        particle.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+        layer.appendChild(particle);
+      }
+    }
+
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
         closeReportDetailModal();
@@ -1856,6 +1905,7 @@
     });
 
     // Boot
+    createStardust();
     initDefaultDates();
     updateDrawerBadge();
     calcFx();
